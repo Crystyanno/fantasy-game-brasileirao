@@ -1,0 +1,2 @@
+# Configuração mínima para a CLI do Supabase localizar as migrações.
+project_id = "fantasy-game"
