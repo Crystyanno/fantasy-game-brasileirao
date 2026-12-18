@@ -175,4 +175,6 @@ As regras completas estão em [CLAUDE.md](CLAUDE.md). As principais:
 
 ## Licença
 
-Ainda não definida. Até lá, todos os direitos são reservados aos autores.
+Código distribuído sob a [Apache License 2.0](LICENSE). Copyright 2026 Crystyanno; veja também o [NOTICE](NOTICE).
+
+A licença vale só para o código deste repositório. Ela não autoriza o uso de marcas, nomes, escudos, fotos ou dados esportivos de terceiros, e o nome "Projeto Fantasy" é provisório.
