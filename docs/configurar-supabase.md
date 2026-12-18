@@ -21,10 +21,12 @@ npx supabase@3.7.0 db push --remote
 Também é possível colar cada arquivo de `supabase/migrations/`, em ordem, no **SQL Editor** do painel. Nesse caso, a ferramenta não sabe que eles já foram aplicados. Antes do próximo `db push`, registre isso uma vez:
 
 ```
-npx supabase@3.7.0 migration repair --remote --status applied 20261217000100 20261217000200
+npx supabase@3.7.0 migration repair --remote --status applied 20261217000100 20261217000200 20261218000100
 ```
 
-> No projeto `fantasy-game`, os dois arquivos foram aplicados pelo SQL Editor em 17/12/2026. O registro acima ainda está pendente.
+> No projeto `fantasy-game`, os três arquivos foram aplicados pelo SQL Editor em 17/12/2026. O registro acima ainda está pendente.
+
+Para ter um mercado de teste, aplique depois `supabase/dados-ficticios/mercado.sql`, uma única vez. Ele não é uma migração: cria 20 clubes, 500 atletas e técnicos e os preços da rodada 1, todos fictícios, e abre o mercado dessa rodada. Se for aplicado de novo, ele para sem gravar nada.
 
 ## 3. Ligar o site
 

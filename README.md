@@ -8,9 +8,9 @@ Fantasy game de futebol, inicialmente para o Campeonato Brasileiro Série A. Cad
 
 | | |
 |---|---|
-| **Etapa em andamento** | 3 de 8: contas e banco de dados |
-| **Funciona hoje** | Cadastro, confirmação por e-mail, login, recuperação de senha, perfil e aceite de termos, num projeto Supabase real |
-| **Ainda não existe** | Telas de jogo, mercado, rodadas, rankings e dados esportivos reais |
+| **Etapa em andamento** | 4 de 8: time e mercado |
+| **Funciona hoje** | Contas (cadastro, login, senha, perfil e termos) e montagem do time da rodada com mercado de atletas fictícios, num projeto Supabase real |
+| **Ainda não existe** | Pontuação das rodadas, rankings, ligas e dados esportivos reais |
 | **Pontuação** | Nenhuma regra aprovada. Há apenas propostas, testadas com dados fictícios |
 
 Veja o [roadmap](docs/08-roadmap.md) para os detalhes de cada etapa.
@@ -74,7 +74,7 @@ Abra <http://localhost:3000>. O site funciona sem configuração, mas com as con
 O passo a passo completo está em [Configurar o Supabase](docs/configurar-supabase.md). Em resumo:
 
 1. Crie um projeto no Supabase.
-2. Aplique as tabelas de `supabase/migrations/`, em ordem.
+2. Aplique as tabelas de `supabase/migrations/`, em ordem. Para ter um mercado de teste, aplique depois `supabase/dados-ficticios/mercado.sql`.
 3. Copie `.env.example` para `.env.local` e preencha o endereço do projeto.
 4. Copie a chave **publishable** no painel, pelo ícone de copiar, e execute `npm run chave`.
 5. Ajuste a autenticação no painel, conforme a tabela do guia.
@@ -98,12 +98,13 @@ O arquivo `.env.local` nunca vai para o Git. Nunca use a chave **secret** no sit
 
 ## Testes e qualidade
 
-São 120 testes automatizados, que cobrem:
+São 216 testes automatizados, que cobrem:
 
 - **Motor de pontuação:** cálculo, revisões de eventos, arredondamento e regras inválidas.
 - **Simulador:** dados sintéticos reproduzíveis e relatório.
 - **Banco:** as migrações rodam do zero, e testes confirmam que uma conta não lê nem altera dados de outra.
 - **Contas:** validação de formulários e proteção das páginas privadas.
+- **Time e mercado:** cada regra da escalação, saldo que nunca fica negativo, e o banco recusando os mesmos casos que a tela.
 - **Segredos:** a verificação detecta chaves de exemplo plantadas de propósito.
 
 O GitHub Actions executa as cinco verificações em paralelo a cada envio para `main` e em cada pull request.
@@ -116,14 +117,16 @@ Nenhuma regra de pontuação está aprovada. O simulador compara propostas com 1
 
 | Caminho | Conteúdo |
 |---|---|
-| `src/app/` | Telas (cadastro, entrar, perfil, aceite, termos) e ações do servidor |
+| `src/app/` | Telas (cadastro, entrar, perfil, aceite, termos, meu time) e ações do servidor |
 | `src/components/` | Componentes de formulário e de página |
 | `src/lib/` | Sessão, validações e acesso ao Supabase |
 | `src/domain/scoring/` | Motor de pontuação |
+| `src/domain/lineup/` | Regras da escalação: formações, orçamento, reservas e capitão |
 | `src/simulation/` | Dados fictícios e simulador; o jogo não importa nada daqui |
 | `src/config/` | Configurações, como o nome provisório |
 | `src/proxy.ts` | Renova a sessão e protege as páginas privadas |
-| `supabase/migrations/` | Tabelas, permissões por linha e gatilhos do banco |
+| `supabase/migrations/` | Tabelas, permissões por linha, gatilhos e a função que grava a escalação |
+| `supabase/dados-ficticios/` | Mercado fictício para testes: 20 clubes, 500 atletas e preços |
 | `tests/` | Testes automatizados |
 | `scripts/` | Verificação de segredos, simulador e gravação da chave |
 | `docs/` | Produto, arquitetura, segurança e decisões |
@@ -136,7 +139,7 @@ Nenhuma regra de pontuação está aprovada. O simulador compara propostas com 1
 | 1. Base | Projeto, testes e documentação | Concluída |
 | 2. Motor e simulador | Regras configuráveis, dados sintéticos e relatório | Concluída; pontuação aguarda decisão |
 | 3. Contas e banco | Cadastro, senha, perfil, termos e tabelas | Ligada ao Supabase real e testada com duas contas |
-| 4. Time e mercado | Elenco, compra, venda, formação e capitão | Não iniciada |
+| 4. Time e mercado | Escalação por rodada, formação, técnico, reservas e capitão | Implementada com dados fictícios |
 | 5. Rodada e rankings | Fechamento, apuração e rankings | Não iniciada |
 | 6. Admin e PWA | Gestão de rodadas, reprocessamento e auditoria | Não iniciada |
 | 7. Dados reais | Adaptador do provedor licenciado | Depende de contrato |
@@ -146,14 +149,14 @@ Cada etapa só começa depois de aprovada e termina com testes e a lista de arqu
 
 ## Decisões
 
-- **Pendentes:** pontuação, posições, capitão, orçamento, reservas, fechamento de rodada, ligas, provedor de dados, nome e política de idade. Veja [Decisões pendentes](docs/decisoes-pendentes.md). Nenhum item dessa lista está aprovado.
+- **Pendentes:** pontuação, multiplicador do capitão, fechamento de rodada, ligas, provedor de dados, nome e política de idade. As regras de time e mercado já foram decididas e estão no [Regulamento](docs/03-regulamento.md). Veja [Decisões pendentes](docs/decisoes-pendentes.md). Nenhum item dessa lista está aprovado.
 - **Tomadas:** registradas em [docs/decisions/](docs/decisions/README.md), uma por arquivo.
 
 ## Documentação
 
 1. [Visão do produto](docs/01-visao-produto.md)
 2. [Requisitos](docs/02-requisitos.md)
-3. [Regulamento (proposta)](docs/03-regulamento.md)
+3. [Regulamento: time decidido, pontuação em proposta](docs/03-regulamento.md)
 4. [Arquitetura](docs/04-arquitetura.md)
 5. [Modelo de dados](docs/05-modelo-dados.md)
 6. [Integração esportiva](docs/06-integracao-esportiva.md)

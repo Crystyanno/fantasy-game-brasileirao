@@ -8,6 +8,7 @@ let ana: string, beto: string;
 const TABLES = [
   "profiles", "legal_documents", "legal_acceptances", "seasons", "clubs",
   "athletes", "athlete_club_periods", "rounds", "matches",
+  "athlete_round_prices", "teams", "lineups", "lineup_players",
 ];
 const currentIds = async () =>
   (await db.query<{ id: number }>("select id from current_legal_documents order by id")).rows.map((r) => r.id);
@@ -44,12 +45,21 @@ describe("estrutura", () => {
         "anon SELECT current_legal_documents",
         "authenticated UPDATE profiles",
         "authenticated INSERT legal_acceptances",
+        "authenticated INSERT teams",
+        "authenticated UPDATE teams",
       ].sort(),
     );
   });
 
   it("não deixa usuários acessarem funções internas", async () => {
     await expect(as(ana, "select private.handle_new_user()")).rejects.toThrow("permission denied");
+  });
+
+  it("só expõe a gravação de escalação, e só para quem tem conta", async () => {
+    const { rows } = await db.query<{ routine: string; grantee: string }>(`
+      select routine_name as routine, grantee from information_schema.routine_privileges
+      where routine_schema = 'public' and grantee in ('anon', 'authenticated', 'PUBLIC')`);
+    expect(rows).toEqual([{ routine: "save_lineup", grantee: "authenticated" }]);
   });
 });
 

@@ -5,12 +5,15 @@ import { getSupabaseEnv } from "@/lib/supabase/env";
 export function AccountPage({
   title,
   children,
+  wide,
 }: {
   title: string;
   children: ReactNode;
+  /** Para telas com tabelas, como a do time. */
+  wide?: boolean;
 }) {
   return (
-    <main>
+    <main className={wide ? "largo" : undefined}>
       <h1>{title}</h1>
       {getSupabaseEnv() ? (
         <Suspense fallback={<p>Carregando…</p>}>{children}</Suspense>

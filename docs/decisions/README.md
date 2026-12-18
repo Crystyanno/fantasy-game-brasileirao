@@ -10,5 +10,6 @@ Cada registro traz contexto, decisão e consequências. Para mudar uma decisão 
 | [0004](0004-adaptador-dados.md) | Adaptador de dados e fonte sintética | Aceita |
 | [0005](0005-formato-eventos.md) | Formato dos eventos e dos pontos | Aceita |
 | [0006](0006-contas.md) | Contas, sessão e permissões | Aceita |
+| [0007](0007-validacao-escalacao.md) | O banco valida e grava a escalação | Aceita |
 
 Decisões de produto ficam em [decisões pendentes](../decisoes-pendentes.md).

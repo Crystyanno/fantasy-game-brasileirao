@@ -33,6 +33,9 @@ async function Profile() {
         ]}
       />
       <p>
+        <Link href="/time">Meu time</Link>
+      </p>
+      <p>
         <Link href="/nova-senha">Trocar senha</Link>
       </p>
       <form action={signOut}>

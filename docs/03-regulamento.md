@@ -1,12 +1,21 @@
-# Regulamento: proposta não aprovada
+# Regulamento
 
-> Nada neste documento é regra definitiva. Os valores servem apenas para simulação na Etapa 2.
+> A seção "Time e mercado" está decidida. A pontuação continua em proposta: os valores servem apenas para simulação.
 
-## Parâmetros para simular
+## Time e mercado (decidido em 17/12/2026)
 
-Orçamento de 100 moedas virtuais, 11 titulares, 4 reservas e 1 capitão. Formações: 4-3-3, 4-4-2, 3-5-2, 3-4-3 e 4-5-1.
+- O time é remontado a cada rodada, com orçamento de 100 moedas virtuais, sem valor em dinheiro.
+- 11 jogadores titulares e 1 técnico. Formações: 4-3-3, 4-4-2, 3-5-2, 3-4-3 e 4-5-1.
+- Até 4 reservas, opcionais, no máximo um por posição de jogador. O reserva entra se o titular da mesma posição não jogar. O técnico não tem reserva.
+- Os reservas não contam no orçamento. Em troca, cada reserva custa no máximo o mesmo que o titular mais barato da posição dele.
+- Um capitão, escolhido entre os jogadores titulares, nunca o técnico.
+- Um time por conta.
 
-## Pontuação para simular
+Os preços dos atletas continuam fictícios até a Etapa 7.
+
+## Pontuação: proposta não aprovada
+
+### Valores para simular
 
 | Evento | Pontos |
 |---|---:|
@@ -30,6 +39,7 @@ Orçamento de 100 moedas virtuais, 11 titulares, 4 reservas e 1 capitão. Forma�
 - Quanto vale um gol de goleiro?
 - Haverá bônus por jogo sem sofrer gol? Para quem e com quantos minutos em campo?
 - Os pontos negativos do capitão também são multiplicados?
+- Como o técnico pontua?
 - Pênalti defendido também conta como defesa?
 - Segundo amarelo soma os descontos do amarelo e do vermelho?
 - Pênalti para fora também conta como finalização para fora?
