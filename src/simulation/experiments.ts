@@ -1,9 +1,11 @@
+import { RULESET_V1 } from "../domain/scoring/regulamento.ts";
 import { scoreAthletes, scoreTeam } from "../domain/scoring/score.ts";
 import {
   POSITIONS,
   type Athlete,
   type EventType,
   type MatchEvent,
+  type MatchOutcome,
   type Position,
   type Ruleset,
 } from "../domain/scoring/types.ts";
@@ -50,9 +52,11 @@ export function summarizePositions(
   for (const { athletes, rounds } of seasons) {
     for (const { events } of rounds) {
       for (const score of scoreAthletes(athletes, events, ruleset)) {
+        if (score.position === "coach") continue;
         totals[score.position].push(score.total);
         const acc = rules[score.position];
         for (const { rule, points } of score.lines) {
+          if (rule === "match_result") continue;
           acc[rule] = (acc[rule] ?? 0) + points;
         }
       }
@@ -238,4 +242,65 @@ export function compareOverlaps(
     missed("Pênalti cobrado para fora", "off_target"),
     missed("Pênalti cobrado e defendido", "saved"),
   ];
+}
+
+export interface CoachSummary {
+  mean: number;
+  median: number;
+  p90: number;
+  negativeShare: number;
+  outcomes: Record<MatchOutcome, number>;
+}
+
+/**
+ * Pontos do técnico com o regulamento decidido. Cada clube tem um técnico, que
+ * recebe o resultado do jogo pelo próprio motor de pontuação.
+ */
+export function summarizeCoach(seasons: readonly SyntheticSeason[]): CoachSummary {
+  const totals: number[] = [];
+  const outcomes: Record<MatchOutcome, number> = { win: 0, draw: 0, loss: 0 };
+  const coachOf = (clubId: string) => `${clubId}-coach`;
+  for (const { rounds } of seasons) {
+    for (const { matches } of rounds) {
+      const athletes: Athlete[] = [];
+      const events: MatchEvent[] = [];
+      for (const m of matches) {
+        const sides = [
+          [m.homeId, m.homeGoals - m.awayGoals],
+          [m.awayId, m.awayGoals - m.homeGoals],
+        ] as const;
+        for (const [clubId, balance] of sides) {
+          const outcome: MatchOutcome = balance > 0 ? "win" : balance < 0 ? "loss" : "draw";
+          outcomes[outcome]++;
+          athletes.push({ id: coachOf(clubId), position: "coach" });
+          events.push({
+            id: `${m.id}-${clubId}`,
+            revision: 1,
+            status: "valid",
+            matchId: m.id,
+            athleteId: coachOf(clubId),
+            quantity: 1,
+            type: "match_result",
+            outcome,
+          });
+        }
+      }
+      for (const { total } of scoreAthletes(athletes, events, RULESET_V1)) {
+        totals.push(total);
+      }
+    }
+  }
+  const sorted = totals.sort((a, b) => a - b);
+  const count = sorted.length;
+  return {
+    mean: mean(sorted),
+    median: quantile(sorted, 0.5),
+    p90: quantile(sorted, 0.9),
+    negativeShare: sorted.filter((v) => v < 0).length / count,
+    outcomes: {
+      win: outcomes.win / count,
+      draw: outcomes.draw / count,
+      loss: outcomes.loss / count,
+    },
+  };
 }

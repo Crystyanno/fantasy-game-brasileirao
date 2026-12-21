@@ -90,12 +90,19 @@ const PENALTY_OUTCOME = { goal: 0.77, saved: 0.16, offTarget: 0.05 };
 const OWN_GOALS_PER_TEAM = 0.04;
 
 export interface SyntheticAthlete extends Athlete {
+  position: Position;
   clubId: string;
 }
 
 export interface SyntheticRound {
   number: number;
-  matches: { id: string; homeId: string; awayId: string }[];
+  matches: {
+    id: string;
+    homeId: string;
+    awayId: string;
+    homeGoals: number;
+    awayGoals: number;
+  }[];
   events: MatchEvent[];
 }
 
@@ -153,8 +160,9 @@ function simulateMatch(
   teams: [SyntheticAthlete[], SyntheticAthlete[]],
   profile: Profile,
   random: Random,
-): MatchEvent[] {
+): { events: MatchEvent[]; goals: [number, number] } {
   const events: MatchEvent[] = [];
+  const score: [number, number] = [0, 0];
   const add = (fact: Fact) =>
     events.push({
       ...fact,
@@ -221,10 +229,12 @@ function simulateMatch(
       concede();
     }
 
+    score[side] = goals;
     if (goals === 0) {
       for (const { id, position } of rivals) {
         if (position === "goalkeeper" || position === "defender") {
-          add({ type: "clean_sheet", athleteId: id });
+          // Sem substituições na simulação: todos jogam 90 minutos.
+          add({ type: "clean_sheet", athleteId: id, minutes: 90 });
         }
       }
     }
@@ -244,7 +254,7 @@ function simulateMatch(
       }
     }
   });
-  return events;
+  return { events, goals: score };
 }
 
 /**
@@ -256,15 +266,18 @@ export function generateSeason(seed: number, profile: Profile): SyntheticSeason 
   const clubs = Array.from({ length: 20 }, (_, i) => createClub(i));
   const rounds = createSchedule(clubs.length).map((pairs, index) => {
     const number = index + 1;
-    const matches = pairs.map(([home, away], i) => ({
-      id: `r${String(number).padStart(2, "0")}-j${String(i + 1).padStart(2, "0")}`,
+    const played = pairs.map(([home, away], i) => {
+      const id = `r${String(number).padStart(2, "0")}-j${String(i + 1).padStart(2, "0")}`;
+      return { id, home, away, ...simulateMatch(id, [clubs[home], clubs[away]], profile, random) };
+    });
+    const matches = played.map(({ id, home, away, goals }) => ({
+      id,
       homeId: clubs[home][0].clubId,
       awayId: clubs[away][0].clubId,
+      homeGoals: goals[0],
+      awayGoals: goals[1],
     }));
-    const events = pairs.flatMap(([home, away], i) =>
-      simulateMatch(matches[i].id, [clubs[home], clubs[away]], profile, random),
-    );
-    return { number, matches, events };
+    return { number, matches, events: played.flatMap(({ events }) => events) };
   });
   return { synthetic: true, athletes: clubs.flat(), rounds };
 }

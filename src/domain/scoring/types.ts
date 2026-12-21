@@ -15,6 +15,12 @@ export const POSITIONS = [
 
 export type Position = (typeof POSITIONS)[number];
 
+/** O técnico não tem lances próprios: pontua pelo resultado do clube. */
+export type Role = Position | "coach";
+
+export const MATCH_OUTCOMES = ["win", "draw", "loss"] as const;
+export type MatchOutcome = (typeof MATCH_OUTCOMES)[number];
+
 export const EVENT_TYPES = [
   /** Inclui gols de pênalti; não inclui gols contra. */
   "goal",
@@ -55,14 +61,18 @@ interface EventBase {
 
 export type MatchEvent = EventBase &
   (
-    | { type: Exclude<EventType, "red_card" | "penalty_missed"> }
+    | { type: Exclude<EventType, "red_card" | "penalty_missed" | "clean_sheet"> }
     | { type: "red_card"; cause: "direct" | "second_yellow" }
+    /** `minutes`: tempo em campo sem o clube sofrer gol. */
+    | { type: "clean_sheet"; minutes?: number }
+    /** Resultado do clube, atribuído ao técnico. Quantidade sempre 1. */
+    | { type: "match_result"; outcome: MatchOutcome }
     | { type: "penalty_missed"; outcome: "saved" | "off_target" | "woodwork" }
   );
 
 export interface Athlete {
   id: string;
-  position: Position;
+  position: Role;
 }
 
 /** Todos os pontos são centésimos inteiros: 800 equivale a 8 pontos. */
@@ -74,6 +84,13 @@ export interface Ruleset {
   points: Record<EventType, Record<Position, Points>>;
   /** 100 = sem bônus; 150 = 1,5x; 200 = 2x. Também multiplica negativos. */
   captainPercent: number;
+  /** Pontos do técnico pelo resultado do clube. Obrigatório se houver técnico. */
+  coach?: Record<MatchOutcome, Points>;
+  /**
+   * Minutos mínimos em campo para o jogo sem sofrer gol valer. Quando
+   * definido, todo `clean_sheet` precisa informar `minutes`.
+   */
+  cleanSheetMinMinutes?: number;
   overlaps: {
     penaltySaved: "penalty_only" | "penalty_and_save";
     secondYellow: "red_only" | "yellow_and_red";
@@ -87,16 +104,20 @@ export interface ScoreLine {
   eventId: string;
   eventRevision: number;
   /** Regra aplicada. Pode diferir do tipo do fato quando há sobreposição. */
-  rule: EventType;
+  rule: EventType | "match_result";
   quantity: number;
   unitPoints: Points;
   points: Points;
-  note?: "also_counts_as_save" | "also_counts_as_shot" | "replaced_by_red_card";
+  note?:
+    | "also_counts_as_save"
+    | "also_counts_as_shot"
+    | "replaced_by_red_card"
+    | "too_few_minutes";
 }
 
 export interface AthleteScore {
   athleteId: string;
-  position: Position;
+  position: Role;
   rulesetId: string;
   rulesetVersion: number;
   total: Points;

@@ -1,6 +1,6 @@
 # Relatório do simulador de pontuação
 
-> **Dados sintéticos.** Clubes, atletas e partidas são fictícios, e as frequências são estimativas próprias, não estatísticas reais. Nenhuma regra deste relatório está aprovada.
+> **Dados sintéticos.** Clubes, atletas e partidas são fictícios, e as frequências são estimativas próprias, não estatísticas reais. As seções 1 a 6 comparam as propostas analisadas antes da decisão de 20/12/2026. A seção 7 usa o regulamento decidido, que será recalibrado com dados licenciados.
 
 Arquivo gerado por `npm run simulate`. Não edite à mão.
 
@@ -100,10 +100,25 @@ A variação típica é o desvio padrão. O último valor compara pares de times
 
 As seções 1 a 5 usam sempre a opção 1.
 
+## 7. Técnico no regulamento decidido
+
+O técnico pontua pelo resultado do clube: vitória +6, empate +2, derrota -1. Os jogadores usam a tabela D, que foi a escolhida.
+
+| Posição | Média | Mediana | Acima disto em 10% dos jogos | Jogos negativos |
+| --- | ---: | ---: | ---: | ---: |
+| Goleiro | 2,25 | 2,00 | 6,00 | 17,8% |
+| Defensor | 2,83 | 2,00 | 7,00 | 8,0% |
+| Meia | 3,17 | 2,00 | 9,00 | 6,8% |
+| Atacante | 3,26 | 1,00 | 9,00 | 6,4% |
+| Técnico | 2,37 | 2,00 | 6,00 | 37,4% |
+
+Nos jogos simulados, os clubes venceram 37,4%, empataram 25,3% e perderam 37,4% das partidas.
+
 ## Limites
 
 - As frequências precisam ser recalibradas com dados licenciados antes de aprovar a pontuação.
 - Cada clube usa sempre os mesmos 11 atletas, todos da mesma posição com a mesma habilidade.
 - Como não há craques, o simulador tende a subestimar o peso de um bom capitão.
 - Não há substituições, vantagem de mandante nem preços. O mercado pode compensar parte das diferenças entre posições.
-- O gol de goleiro não tem valor no documento. A hipótese é igual ao do defensor, mas esse lance não ocorre na simulação.
+- O gol de goleiro vale +10, como o de defensor, mas esse lance não ocorre na simulação.
+- Não há vantagem de mandante, então vitórias e derrotas aparecem na mesma proporção.

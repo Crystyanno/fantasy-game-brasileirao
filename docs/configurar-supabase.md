@@ -21,7 +21,7 @@ npx supabase@3.7.0 db push --remote
 Também é possível colar cada arquivo de `supabase/migrations/`, em ordem, no **SQL Editor** do painel. Nesse caso, a ferramenta não sabe que eles já foram aplicados. Antes do próximo `db push`, registre isso uma vez:
 
 ```
-npx supabase@3.7.0 migration repair --remote --status applied 20261217000100 20261217000200 20261218000100
+npx supabase@3.7.0 migration repair --remote --status applied 20261217000100 20261217000200 20261218000100 20261220000100
 ```
 
 > No projeto `fantasy-game`, os três arquivos foram aplicados pelo SQL Editor em 17/12/2026. O registro acima ainda está pendente.

@@ -1,16 +1,26 @@
 import type { MatchEvent } from "./types.ts";
 
 function assertValidEvent(event: MatchEvent): void {
-  const isCard = event.type === "yellow_card" || event.type === "red_card";
+  const isSingle =
+    event.type === "yellow_card" ||
+    event.type === "red_card" ||
+    event.type === "match_result";
   if (!Number.isInteger(event.revision) || event.revision < 1) {
     throw new Error(`Evento ${event.id}: revisão inválida`);
   }
   if (
     !Number.isInteger(event.quantity) ||
     event.quantity < 1 ||
-    (isCard && event.quantity !== 1)
+    (isSingle && event.quantity !== 1)
   ) {
     throw new Error(`Evento ${event.id}: quantidade inválida`);
+  }
+  if (
+    event.type === "clean_sheet" &&
+    event.minutes !== undefined &&
+    (!Number.isInteger(event.minutes) || event.minutes < 1 || event.minutes > 130)
+  ) {
+    throw new Error(`Evento ${event.id}: minutos inválidos`);
   }
 }
 

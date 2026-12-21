@@ -3,6 +3,8 @@
  * Quando houver um projeto, podem ser gerados com `supabase gen types`.
  */
 import type { Formation, Position } from "@/domain/lineup/rules";
+import type { Participation, SlotReason } from "@/domain/scoring/lineup";
+import type { EventType } from "@/domain/scoring/types";
 
 type LegalDocument = {
   id: number;
@@ -10,6 +12,9 @@ type LegalDocument = {
   version: string;
   published_at: string;
 };
+
+/** Linha de ranking: só nome do time e pontos, nunca o id de outra conta. */
+type RankingRow = { place: number; team_name: string; points: number; is_me: boolean };
 
 type ReadOnly<Row> = {
   Row: Row;
@@ -104,6 +109,63 @@ export type Database = {
         athlete_id: number;
         role: "starter" | "coach" | "reserve";
       }>;
+      rulesets: ReadOnly<{
+        version: number;
+        captain_percent: number;
+        clean_sheet_min_minutes: number;
+        created_at: string;
+      }>;
+      scoring_runs: ReadOnly<{
+        id: number;
+        round_id: number;
+        ruleset_version: number;
+        reason: string;
+        created_at: string;
+      }>;
+      athlete_round_scores: ReadOnly<{
+        run_id: number;
+        athlete_id: number;
+        participation: Participation;
+        points: number;
+      }>;
+      score_lines: ReadOnly<{
+        run_id: number;
+        event_key: string;
+        event_revision: number;
+        athlete_id: number;
+        match_id: number;
+        rule: EventType | "match_result";
+        quantity: number;
+        unit_points: number;
+        points: number;
+        note: "replaced_by_red_card" | "too_few_minutes" | null;
+      }>;
+      team_round_scores: ReadOnly<{
+        run_id: number;
+        user_id: string;
+        captain_id: number;
+        captain_played: boolean;
+        captain_bonus: number;
+        total: number;
+      }>;
+      team_round_slots: ReadOnly<{
+        run_id: number;
+        user_id: string;
+        athlete_id: number;
+        role: "starter" | "coach";
+        counted_id: number | null;
+        reason: SlotReason;
+        points: number;
+      }>;
+      leagues: ReadOnly<{
+        id: number;
+        season_id: number;
+        name: string;
+        owner_id: string;
+        invite_code: string;
+        created_at: string;
+      }>;
+      league_members: ReadOnly<{ league_id: number; user_id: string; joined_at: string }>;
     };
     Views: {
       current_legal_documents: { Row: LegalDocument; Relationships: [] };
@@ -120,6 +182,26 @@ export type Database = {
         };
         Returns: undefined;
       };
+      round_deadlines: {
+        Args: Record<string, never>;
+        Returns: { round_id: number; closes_at: string | null; corrections_until: string | null }[];
+      };
+      round_ranking: {
+        Args: { p_round_id: number };
+        Returns: RankingRow[];
+      };
+      season_ranking: {
+        Args: { p_season_id: number };
+        Returns: (RankingRow & { best_round: number })[];
+      };
+      league_ranking: {
+        Args: { p_league_id: number };
+        Returns: (RankingRow & { best_round: number | null })[];
+      };
+      create_league: { Args: { p_name: string }; Returns: number };
+      join_league: { Args: { p_code: string }; Returns: number };
+      leave_league: { Args: { p_league_id: number }; Returns: undefined };
+      delete_league: { Args: { p_league_id: number }; Returns: undefined };
     };
   };
 };

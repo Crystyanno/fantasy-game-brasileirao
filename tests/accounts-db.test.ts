@@ -9,6 +9,9 @@ const TABLES = [
   "profiles", "legal_documents", "legal_acceptances", "seasons", "clubs",
   "athletes", "athlete_club_periods", "rounds", "matches",
   "athlete_round_prices", "teams", "lineups", "lineup_players",
+  "rulesets", "ruleset_points", "match_events", "match_appearances",
+  "scoring_runs", "athlete_round_scores", "score_lines", "team_round_scores",
+  "team_round_slots", "leagues", "league_members",
 ];
 const currentIds = async () =>
   (await db.query<{ id: number }>("select id from current_legal_documents order by id")).rows.map((r) => r.id);
@@ -55,11 +58,17 @@ describe("estrutura", () => {
     await expect(as(ana, "select private.handle_new_user()")).rejects.toThrow("permission denied");
   });
 
-  it("só expõe a gravação de escalação, e só para quem tem conta", async () => {
+  it("só expõe as funções previstas, e só para quem tem conta", async () => {
     const { rows } = await db.query<{ routine: string; grantee: string }>(`
       select routine_name as routine, grantee from information_schema.routine_privileges
       where routine_schema = 'public' and grantee in ('anon', 'authenticated', 'PUBLIC')`);
-    expect(rows).toEqual([{ routine: "save_lineup", grantee: "authenticated" }]);
+    expect(rows.map((r) => `${r.grantee} ${r.routine}`).sort()).toEqual(
+      [
+        "save_lineup", "round_deadlines", "round_ranking", "season_ranking",
+        "league_ranking", "create_league", "join_league", "leave_league",
+        "delete_league",
+      ].map((name) => `authenticated ${name}`).sort(),
+    );
   });
 });
 

@@ -11,5 +11,6 @@ Cada registro traz contexto, decisão e consequências. Para mudar uma decisão 
 | [0005](0005-formato-eventos.md) | Formato dos eventos e dos pontos | Aceita |
 | [0006](0006-contas.md) | Contas, sessão e permissões | Aceita |
 | [0007](0007-validacao-escalacao.md) | O banco valida e grava a escalação | Aceita |
+| [0008](0008-apuracao-no-banco.md) | O banco apura a rodada e guarda o histórico | Aceita |
 
 Decisões de produto ficam em [decisões pendentes](../decisoes-pendentes.md).

@@ -6,6 +6,7 @@ import type {
   EventType,
   MatchEvent,
   Position,
+  Role,
   Ruleset,
   ScoreLine,
   TeamScore,
@@ -13,12 +14,35 @@ import type {
 
 const sum = (values: number[]) => values.reduce((a, b) => a + b, 0);
 
+function coachLines(event: MatchEvent, ruleset: Ruleset): ScoreLine[] {
+  if (event.type !== "match_result") {
+    throw new Error(`Evento ${event.id}: técnico só pontua pelo resultado`);
+  }
+  if (!ruleset.coach) {
+    throw new Error(`Regulamento ${ruleset.id}: sem pontos para o técnico`);
+  }
+  const unitPoints = ruleset.coach[event.outcome];
+  return [
+    {
+      matchId: event.matchId,
+      eventId: event.id,
+      eventRevision: event.revision,
+      rule: "match_result",
+      quantity: 1,
+      unitPoints,
+      points: unitPoints,
+    },
+  ];
+}
+
 function linesFor(
   event: MatchEvent,
-  position: Position,
+  role: Role,
   ruleset: Ruleset,
   sentOffBySecondYellow: boolean,
 ): ScoreLine[] {
+  if (role === "coach") return coachLines(event, ruleset);
+  const position: Position = role;
   const line = (
     rule: EventType,
     note?: ScoreLine["note"],
@@ -36,6 +60,18 @@ function linesFor(
 
   const { overlaps } = ruleset;
   switch (event.type) {
+    case "match_result":
+      throw new Error(`Evento ${event.id}: resultado é só para o técnico`);
+    case "clean_sheet": {
+      const min = ruleset.cleanSheetMinMinutes;
+      if (min === undefined) return [line("clean_sheet")];
+      if (event.minutes === undefined) {
+        throw new Error(`Evento ${event.id}: jogo sem sofrer gol sem os minutos`);
+      }
+      return event.minutes >= min
+        ? [line("clean_sheet")]
+        : [line("clean_sheet", "too_few_minutes", 0)];
+    }
     case "yellow_card":
       return sentOffBySecondYellow && overlaps.secondYellow === "red_only"
         ? [line("yellow_card", "replaced_by_red_card", 0)]

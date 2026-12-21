@@ -4,6 +4,7 @@ import {
   compareCaptains,
   compareOverlaps,
   formationMeans,
+  summarizeCoach,
   summarizePositions,
   type ByPosition,
   type TableKey,
@@ -81,10 +82,12 @@ export function buildReport(
     POSITIONS.some((p) => original.summary[p].byRule[rule]),
   );
   const formations = means[0].tables.map(({ means: m }) => formationMeans(m));
+  const decided = means[0].tables.find(({ key }) => key === "D")!;
+  const coach = summarizeCoach(reference);
 
   return `# Relatório do simulador de pontuação
 
-> **Dados sintéticos.** Clubes, atletas e partidas são fictícios, e as frequências são estimativas próprias, não estatísticas reais. Nenhuma regra deste relatório está aprovada.
+> **Dados sintéticos.** Clubes, atletas e partidas são fictícios, e as frequências são estimativas próprias, não estatísticas reais. As seções 1 a 6 comparam as propostas analisadas antes da decisão de 20/12/2026. A seção 7 usa o regulamento decidido, que será recalibrado com dados licenciados.
 
 Arquivo gerado por \`npm run simulate\`. Não edite à mão.
 
@@ -187,12 +190,30 @@ ${table(
 
 As seções 1 a 5 usam sempre a opção 1.
 
+## 7. Técnico no regulamento decidido
+
+O técnico pontua pelo resultado do clube: vitória +6, empate +2, derrota -1. Os jogadores usam a tabela D, que foi a escolhida.
+
+${table(
+  ["Posição", "Média", "Mediana", "Acima disto em 10% dos jogos", "Jogos negativos"],
+  [
+    ...POSITIONS.map((p) => {
+      const s = decided.summary[p];
+      return [POSITION_LABEL[p], points(s.mean), points(s.median), points(s.p90), percent(s.negativeShare)];
+    }),
+    ["Técnico", points(coach.mean), points(coach.median), points(coach.p90), percent(coach.negativeShare)],
+  ],
+)}
+
+Nos jogos simulados, os clubes venceram ${percent(coach.outcomes.win)}, empataram ${percent(coach.outcomes.draw)} e perderam ${percent(coach.outcomes.loss)} das partidas.
+
 ## Limites
 
 - As frequências precisam ser recalibradas com dados licenciados antes de aprovar a pontuação.
 - Cada clube usa sempre os mesmos 11 atletas, todos da mesma posição com a mesma habilidade.
 - Como não há craques, o simulador tende a subestimar o peso de um bom capitão.
 - Não há substituições, vantagem de mandante nem preços. O mercado pode compensar parte das diferenças entre posições.
-- O gol de goleiro não tem valor no documento. A hipótese é igual ao do defensor, mas esse lance não ocorre na simulação.
+- O gol de goleiro vale +10, como o de defensor, mas esse lance não ocorre na simulação.
+- Não há vantagem de mandante, então vitórias e derrotas aparecem na mesma proporção.
 `;
 }

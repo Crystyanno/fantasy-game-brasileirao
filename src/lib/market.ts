@@ -82,3 +82,22 @@ export async function getSavedLineup(supabase: Client, roundId: number): Promise
     savedAt: lineup.data.saved_at,
   };
 }
+
+/** Horário em que o mercado da rodada fecha: o do primeiro jogo. Null sem jogos marcados. */
+export async function getRoundDeadline(supabase: Client, roundId: number): Promise<string | null> {
+  const { data, error } = await supabase.rpc("round_deadlines");
+  if (error) throw error;
+  return data.find((row) => row.round_id === roundId)?.closes_at ?? null;
+}
+
+/** "sáb., 23/01, 16:00", no horário de Brasília. */
+export function formatDeadline(iso: string) {
+  return new Intl.DateTimeFormat("pt-BR", {
+    weekday: "short",
+    day: "2-digit",
+    month: "2-digit",
+    hour: "2-digit",
+    minute: "2-digit",
+    timeZone: "America/Sao_Paulo",
+  }).format(new Date(iso));
+}
