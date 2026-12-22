@@ -98,7 +98,7 @@ O arquivo `.env.local` nunca vai para o Git. Nunca use a chave **secret** no sit
 
 ## Testes e qualidade
 
-São 383 testes automatizados, que cobrem:
+São 427 testes automatizados, que cobrem:
 
 - **Motor de pontuação:** cálculo, revisões de eventos, arredondamento e regras inválidas.
 - **Simulador:** dados sintéticos reproduzíveis e relatório.
@@ -144,7 +144,7 @@ O regulamento v1 foi aprovado em 20/12/2026 e está no [Regulamento](docs/03-reg
 | 3. Contas e banco | Cadastro, senha, perfil, termos e tabelas | Ligada ao Supabase real e testada com duas contas |
 | 4. Time e mercado | Escalação por rodada, formação, técnico, reservas e capitão | Implementada com dados fictícios |
 | 5. Rodada e rankings | Fechamento, apuração, rankings e ligas | Implementada e aplicada no Supabase real |
-| 6. Admin e PWA | Gestão de rodadas, reprocessamento e auditoria | Em andamento: banco pronto; faltam as telas e o site instalável |
+| 6. Admin e PWA | Gestão de rodadas, reprocessamento e auditoria | Em andamento: banco e telas prontos; falta o site instalável |
 | 7. Dados reais | Adaptador do provedor licenciado | Depende de contrato |
 | 8. Beta fechado | Monitoramento, backup, exportação e exclusão de conta | Não iniciada |
 

@@ -16,7 +16,8 @@ export default function Page() {
 }
 
 async function Profile() {
-  const { email, profile } = await requireAccount();
+  const { supabase, email, profile } = await requireAccount();
+  const { data: adminStatus } = await supabase.rpc("admin_status");
   return (
     <>
       <p>E-mail: {email}</p>
@@ -37,7 +38,13 @@ async function Profile() {
         <Link href="/ranking">Ranking</Link> · <Link href="/ligas">Ligas</Link>
       </p>
       <p>
-        <Link href="/nova-senha">Trocar senha</Link>
+        <Link href="/nova-senha">Trocar senha</Link> · <Link href="/seguranca">Autenticador</Link>
+        {(adminStatus === "ok" || adminStatus === "second_factor") && (
+          <>
+            {" "}
+            · <Link href="/admin">Administração</Link>
+          </>
+        )}
       </p>
       <form action={signOut}>
         <button type="submit" className="secundario">

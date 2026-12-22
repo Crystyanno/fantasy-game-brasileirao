@@ -2,6 +2,7 @@
 
 import { useActionState, useMemo, useState } from "react";
 import { saveLineup } from "@/app/time/actions";
+import type { CarriedLineup } from "@/domain/lineup/carry";
 import {
   FORMATIONS,
   PLAYER_POSITIONS,
@@ -18,6 +19,8 @@ interface Props {
   roundNumber: number;
   market: MarketEntry[];
   saved: SavedLineup | null;
+  /** Escalação de uma rodada anterior, usada enquanto esta não tem uma salva. */
+  suggestion: { roundNumber: number; lineup: CarriedLineup; removed: number } | null;
 }
 
 const ALL_POSITIONS: readonly Position[] = [...PLAYER_POSITIONS, "coach"];
@@ -29,7 +32,7 @@ const SAVED_AT = new Intl.DateTimeFormat("pt-BR", {
   timeZone: "America/Sao_Paulo",
 });
 
-export function LineupBuilder({ roundId, roundNumber, market, saved }: Props) {
+export function LineupBuilder({ roundId, roundNumber, market, saved, suggestion }: Props) {
   const byId = useMemo(() => new Map(market.map((entry) => [entry.id, entry])), [market]);
   const priced = useMemo(
     () => new Map<number, MarketAthlete>(market.map(({ id, position, price }) => [id, { id, position, price }])),
@@ -37,11 +40,12 @@ export function LineupBuilder({ roundId, roundNumber, market, saved }: Props) {
   );
   const clubs = useMemo(() => [...new Set(market.map((entry) => entry.club))].sort(), [market]);
 
-  const [formation, setFormation] = useState<Formation>(saved?.formation ?? "4-3-3");
-  const [starters, setStarters] = useState<number[]>(saved?.starters ?? []);
-  const [coach, setCoach] = useState<number | null>(saved?.coach ?? null);
-  const [reserves, setReserves] = useState<number[]>(saved?.reserves ?? []);
-  const [captain, setCaptain] = useState<number | null>(saved?.captain ?? null);
+  const initial: CarriedLineup | undefined = saved ?? suggestion?.lineup;
+  const [formation, setFormation] = useState<Formation>(initial?.formation ?? "4-3-3");
+  const [starters, setStarters] = useState<number[]>(initial?.starters ?? []);
+  const [coach, setCoach] = useState<number | null>(initial?.coach ?? null);
+  const [reserves, setReserves] = useState<number[]>(initial?.reserves ?? []);
+  const [captain, setCaptain] = useState<number | null>(initial?.captain ?? null);
   const [filter, setFilter] = useState({ position: "", club: "", maxPrice: "", name: "" });
   const [state, action, pending] = useActionState(saveLineup, {});
 
@@ -90,6 +94,16 @@ export function LineupBuilder({ roundId, roundNumber, market, saved }: Props) {
 
       <section aria-labelledby="escalacao-titulo">
         <h2 id="escalacao-titulo">Escalação da rodada {roundNumber}</h2>
+        {suggestion && !saved && !state.success && (
+          <p className="aviso">
+            <strong>Ainda não vale.</strong> Este é o seu time da rodada {suggestion.roundNumber}.
+            {suggestion.removed > 0 &&
+              (suggestion.removed === 1
+                ? " Um atleta saiu do mercado e ficou de fora."
+                : ` ${suggestion.removed} atletas saíram do mercado e ficaram de fora.`)}{" "}
+            Confira, mude o que quiser e salve. Sem salvar, você fica com zero na rodada {roundNumber}.
+          </p>
+        )}
         <dl className="placar">
           <div>
             <dt>Custo</dt>

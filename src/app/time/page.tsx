@@ -3,11 +3,13 @@ import Link from "next/link";
 import { AccountPage } from "@/components/account-page";
 import { LineupBuilder } from "@/components/lineup-builder";
 import { TeamNameForm } from "@/components/team-name-form";
+import { carryLineup } from "@/domain/lineup/carry";
 import { requireAccount } from "@/lib/account";
 import {
   formatDeadline,
   getMarket,
   getOpenRound,
+  getPreviousLineup,
   getRoundDeadline,
   getSavedLineup,
   getTeam,
@@ -43,6 +45,11 @@ async function Team() {
         getRoundDeadline(supabase, round.id),
       ])
     : [[], null, null];
+  const previous = round && !saved ? await getPreviousLineup(supabase, round) : null;
+  const suggestion = previous && {
+    roundNumber: previous.roundNumber,
+    ...carryLineup(previous.lineup, new Set(market.map((entry) => entry.id))),
+  };
 
   return (
     <>
@@ -58,7 +65,13 @@ async function Team() {
         </p>
       )}
       {round ? (
-        <LineupBuilder roundId={round.id} roundNumber={round.number} market={market} saved={saved} />
+        <LineupBuilder
+          roundId={round.id}
+          roundNumber={round.number}
+          market={market}
+          saved={saved}
+          suggestion={suggestion}
+        />
       ) : (
         <p>O mercado está fechado. Volte quando a próxima rodada abrir.</p>
       )}

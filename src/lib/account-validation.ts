@@ -83,6 +83,18 @@ export function authErrorMessage(code: string | undefined): string {
       return "Os cadastros estão fechados no momento.";
     case "reauthentication_needed":
       return "Por segurança, peça um novo link em “Esqueci minha senha”.";
+    case "insufficient_aal":
+      return "Confirme antes o código do autenticador, na página Autenticador do seu perfil.";
+    case "mfa_verification_failed":
+    case "mfa_verification_rejected":
+      return "Código incorreto ou vencido. Digite o código que aparece agora no aplicativo.";
+    case "mfa_challenge_expired":
+      return "O tempo para confirmar acabou. Tente de novo com o código atual.";
+    case "mfa_factor_not_found":
+      return "Este cadastro não vale mais. Recarregue a página e comece de novo.";
+    case "mfa_totp_enroll_not_enabled":
+    case "mfa_totp_verify_not_enabled":
+      return "O uso de autenticador está desligado no painel do Supabase.";
     default:
       return "Não foi possível concluir agora. Tente de novo em instantes.";
   }
@@ -91,4 +103,13 @@ export function authErrorMessage(code: string | undefined): string {
 /** Só estes destinos são aceitos depois de um link enviado por e-mail. */
 export function confirmDestination(value: string | null): string {
   return value === "nova-senha" ? "/nova-senha" : "/perfil";
+}
+
+/** Código de 6 algarismos do autenticador; aceita espaços, como "123 456". */
+export function readTotpCode(form: FormData): { value: string; error?: string } {
+  const raw = form.get("code");
+  const value = typeof raw === "string" ? raw.slice(0, 20).replace(/\s+/g, "") : "";
+  return /^\d{6}$/.test(value)
+    ? { value }
+    : { value: "", error: "Digite os 6 números que aparecem no aplicativo." };
 }

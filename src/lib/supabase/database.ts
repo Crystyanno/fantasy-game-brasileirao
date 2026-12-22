@@ -5,6 +5,7 @@
 import type { Formation, Position } from "@/domain/lineup/rules";
 import type { Participation, SlotReason } from "@/domain/scoring/lineup";
 import type { EventType } from "@/domain/scoring/types";
+import type { LogAction, MatchStatus } from "@/lib/admin-validation";
 
 type LegalDocument = {
   id: number;
@@ -90,6 +91,36 @@ export type Database = {
           },
         ];
       };
+      matches: ReadOnly<{
+        id: number;
+        round_id: number;
+        home_club_id: number;
+        away_club_id: number;
+        kickoff_at: string | null;
+        status: MatchStatus;
+      }>;
+      match_events: ReadOnly<{
+        event_key: string;
+        revision: number;
+        match_id: number;
+        athlete_id: number;
+        type: EventType | "match_result";
+        status: "valid" | "cancelled";
+        quantity: number;
+        cause: string | null;
+        outcome: string | null;
+        minutes: number | null;
+        is_synthetic: boolean;
+        recorded_at: string;
+      }>;
+      match_appearances: ReadOnly<{
+        match_id: number;
+        athlete_id: number;
+        revision: number;
+        minutes: number;
+        is_synthetic: boolean;
+        recorded_at: string;
+      }>;
       teams: {
         Row: { user_id: string; name: string; created_at: string };
         Insert: { name: string };
@@ -202,6 +233,67 @@ export type Database = {
       join_league: { Args: { p_code: string }; Returns: number };
       leave_league: { Args: { p_league_id: number }; Returns: undefined };
       delete_league: { Args: { p_league_id: number }; Returns: undefined };
+      admin_status: { Args: Record<string, never>; Returns: "none" | "second_factor" | "ok" };
+      admin_set_market: {
+        Args: { p_round_id: number; p_status: "open" | "closed"; p_reason: string };
+        Returns: undefined;
+      };
+      admin_copy_prices: { Args: { p_round_id: number; p_reason: string }; Returns: number };
+      admin_set_kickoff: {
+        Args: { p_match_id: number; p_kickoff_at: string; p_reason: string };
+        Returns: undefined;
+      };
+      admin_set_match_status: {
+        Args: { p_match_id: number; p_status: MatchStatus; p_reason: string };
+        Returns: undefined;
+      };
+      admin_save_event: {
+        Args: {
+          p_event_key: string;
+          p_revision: number;
+          p_match_id: number;
+          p_athlete_id: number;
+          p_type: EventType | "match_result";
+          p_status: "valid" | "cancelled";
+          p_quantity: number;
+          p_cause: string | null;
+          p_outcome: string | null;
+          p_minutes: number | null;
+          p_reason: string;
+        };
+        Returns: undefined;
+      };
+      admin_set_minutes: {
+        Args: {
+          p_match_id: number;
+          p_athlete_id: number;
+          p_revision: number;
+          p_minutes: number;
+          p_reason: string;
+        };
+        Returns: undefined;
+      };
+      admin_score_round: { Args: { p_round_id: number; p_reason: string }; Returns: number };
+      admin_run_changes: {
+        Args: { p_round_id: number };
+        Returns: { team_name: string; points_before: number | null; points_after: number }[];
+      };
+      admin_log_entries: {
+        Args: { p_before_id: number | null };
+        Returns: {
+          id: number;
+          created_at: string;
+          actor_name: string;
+          action: LogAction;
+          round_number: number | null;
+          home_club: string | null;
+          away_club: string | null;
+          athlete_name: string | null;
+          reason: string;
+          before: Record<string, unknown> | null;
+          after: Record<string, unknown> | null;
+        }[];
+      };
     };
   };
 };

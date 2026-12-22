@@ -24,7 +24,7 @@ Também é possível colar cada arquivo de `supabase/migrations/`, em ordem, no 
 npx supabase@3.7.0 migration repair --remote --status applied 20261217000100 20261217000200 20261218000100 20261220000100 20261222000100
 ```
 
-> No projeto `fantasy-game`, os três arquivos foram aplicados pelo SQL Editor em 17/12/2026. O registro acima ainda está pendente.
+> No projeto `fantasy-game`, os cinco arquivos foram aplicados pelo SQL Editor, o último em 22/12/2026. O registro acima ainda está pendente.
 
 Para ter um mercado de teste, aplique depois `supabase/dados-ficticios/mercado.sql`, uma única vez. Ele não é uma migração: cria 20 clubes, 500 atletas e técnicos e os preços da rodada 1, todos fictícios, e abre o mercado dessa rodada. Se for aplicado de novo, ele para sem gravar nada.
 
@@ -55,5 +55,19 @@ Use um e-mail que seja membro da equipe do projeto, porque o serviço padrão s�
 2. Altere o nome no perfil, saia e entre de novo.
 3. Peça uma nova senha e troque-a.
 4. Crie uma segunda conta e confirme que cada uma vê só o próprio perfil.
+
+## 6. Definir quem administra
+
+1. Entre no site com a conta que vai administrar e abra **Perfil → Autenticador**.
+2. Leia o código QR com um aplicativo autenticador e confirme o número de 6 dígitos.
+3. No **SQL Editor**, execute o comando abaixo, trocando pelo e-mail da conta. Não grave o e-mail no repositório.
+
+```sql
+select private.grant_admin('E-MAIL DA CONTA');
+```
+
+4. No perfil, abra **Administração**.
+
+Para retirar o papel, apague a linha da conta em `private.admins`. A concessão e a retirada ficam no registro de ações.
 
 Antes de abrir a outras pessoas, resolva as [pendências das contas](07-seguranca-lgpd.md).

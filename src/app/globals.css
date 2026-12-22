@@ -321,3 +321,37 @@ tr.meu-time th {
 .escolha-rodada button {
   margin-bottom: 1rem;
 }
+
+h3 {
+  margin: 1.5rem 0 0.5rem;
+  font-size: 1.05rem;
+}
+
+.passos {
+  padding-left: 1.25rem;
+}
+
+.passos > li {
+  margin-bottom: 1.5rem;
+}
+
+/* Fundo branco também no tema escuro: a câmera precisa do contraste. */
+.qr {
+  display: block;
+  margin: 0.75rem 0;
+  padding: 0.75rem;
+  border-radius: 0.4rem;
+  background: #ffffff;
+}
+
+.chave {
+  overflow-wrap: anywhere;
+}
+
+section.aviso h2 {
+  margin-top: 0;
+}
+
+details > form {
+  margin-top: 0.75rem;
+}

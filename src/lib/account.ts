@@ -19,7 +19,12 @@ export async function requireUser() {
   const supabase = await createClient();
   const { data } = await supabase.auth.getClaims();
   if (!data) redirect("/entrar");
-  return { supabase, email: data.claims.email ?? "" };
+  return {
+    supabase,
+    email: data.claims.email ?? "",
+    /** A sessão já confirmou o código do autenticador. */
+    hasSecondFactor: data.claims.aal === "aal2",
+  };
 }
 
 async function fetchCurrentDocuments(supabase: Client) {
@@ -60,7 +65,7 @@ export async function getPendingDocuments() {
 
 /** Usuário que já aceitou os documentos em vigor, com o próprio perfil. */
 export async function requireAccount() {
-  const { supabase, email } = await requireUser();
+  const { supabase, email, hasSecondFactor } = await requireUser();
   const pending = await fetchPendingDocuments(supabase);
   if (pending.length > 0) redirect("/aceite");
   // A permissão por linha devolve somente o perfil do próprio usuário.
@@ -69,5 +74,5 @@ export async function requireAccount() {
     .select("id, display_name")
     .single();
   if (error) throw error;
-  return { supabase, email, profile: data };
+  return { supabase, email, hasSecondFactor, profile: data };
 }

@@ -17,10 +17,13 @@ Até a Etapa 5, abrir o mercado, lançar lances e apurar exigia o SQL Editor, se
 - **Um mercado aberto por vez.**
 - **Prazo da última rodada:** 7 dias depois do horário do último jogo. As demais continuam até o mercado seguinte fechar.
 
+- **Telas só repassam.** As páginas em `/admin` pedem motivo e confirmação e chamam as funções do banco; nenhuma regra de proteção depende delas. Quem não é administrador vê "página não encontrada".
+- **Autenticador pelo site, remoção não.** O cadastro fica em `/seguranca`, para qualquer conta. A remoção só é feita no painel do Supabase: se fosse pelo site, um administrador ficaria com o papel e sem o segundo fator.
+
 ## Consequências
 
 - Mudanças feitas direto no SQL Editor, fora a concessão do papel, não entram no registro. Depois da Etapa 6, ele deve ficar para emergências.
 - Tentativas recusadas também não são registradas, porque a transação inteira é desfeita.
 - O motivo de uma apuração é visível para os participantes, junto da apuração.
-- Quem perder o autenticador precisa removê-lo pelo painel do Supabase e cadastrar outro.
+- Quem perder o autenticador precisa, nesta ordem: perder o papel de administrador, ter o autenticador removido no painel do Supabase, cadastrar outro e receber o papel de novo.
 - Todas as rodadas da temporada devem ser cadastradas antes de a última cadastrada ficar definitiva; depois disso, o banco recusa a rodada seguinte.

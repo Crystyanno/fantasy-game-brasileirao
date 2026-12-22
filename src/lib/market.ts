@@ -83,6 +83,29 @@ export async function getSavedLineup(supabase: Client, roundId: number): Promise
   };
 }
 
+/** Última escalação do usuário antes desta rodada, na mesma temporada. */
+export async function getPreviousLineup(
+  supabase: Client,
+  round: { season_id: number; number: number },
+): Promise<{ roundNumber: number; lineup: SavedLineup } | null> {
+  const [earlier, mine] = await Promise.all([
+    supabase
+      .from("rounds")
+      .select("id, number")
+      .eq("season_id", round.season_id)
+      .lt("number", round.number)
+      .order("number", { ascending: false }),
+    // A permissão por linha só devolve as escalações do próprio usuário.
+    supabase.from("lineups").select("round_id"),
+  ]);
+  if (earlier.error) throw earlier.error;
+  if (mine.error) throw mine.error;
+  const ids = new Set(mine.data.map((l) => l.round_id));
+  const last = earlier.data.find((r) => ids.has(r.id));
+  const lineup = last && (await getSavedLineup(supabase, last.id));
+  return lineup ? { roundNumber: last.number, lineup } : null;
+}
+
 /** Horário em que o mercado da rodada fecha: o do primeiro jogo. Null sem jogos marcados. */
 export async function getRoundDeadline(supabase: Client, roundId: number): Promise<string | null> {
   const { data, error } = await supabase.rpc("round_deadlines");
