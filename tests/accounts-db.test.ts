@@ -67,6 +67,10 @@ describe("estrutura", () => {
         "save_lineup", "round_deadlines", "round_ranking", "season_ranking",
         "league_ranking", "create_league", "join_league", "leave_league",
         "delete_league",
+        // Cada uma confere o papel e o segundo fator: tests/admin-db.test.ts.
+        "admin_status", "admin_set_market", "admin_copy_prices", "admin_set_kickoff",
+        "admin_set_match_status", "admin_save_event", "admin_set_minutes",
+        "admin_score_round", "admin_run_changes", "admin_log_entries",
       ].map((name) => `authenticated ${name}`).sort(),
     );
   });

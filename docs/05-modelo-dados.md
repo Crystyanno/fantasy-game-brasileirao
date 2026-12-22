@@ -10,7 +10,7 @@ As tabelas marcadas como criadas estão em `supabase/migrations/`. As demais sã
 | Regras e pontos | `ruleset_versions`, `player_scores`, `team_scores` |
 | Jogo | `teams`, `team_athletes`, `lineups`, `lineup_players`, `player_prices`, `transactions` |
 | Social | `leagues`, `league_members`, `rankings` |
-| Administração | `admin_audit_log` |
+| Administração (criadas) | `admins` e `admin_log`, no esquema `private`, fora da API |
 
 ## Regras de integridade
 

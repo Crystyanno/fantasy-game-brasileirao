@@ -86,7 +86,7 @@ O arquivo `.env.local` nunca vai para o Git. Nunca use a chave **secret** no sit
 
 | Comando | O que faz |
 |---|---|
-| `npm run dev` | Inicia o site em modo de desenvolvimento |
+| `npm run dev` | Inicia o site em modo de desenvolvimento, acessível só neste computador |
 | `npm run check` | Executa todas as verificações abaixo, na ordem |
 | `npm run check:secrets` | Procura chaves e senhas conhecidas nos arquivos do Git |
 | `npm run lint` | Verifica estilo e erros comuns |
@@ -98,7 +98,7 @@ O arquivo `.env.local` nunca vai para o Git. Nunca use a chave **secret** no sit
 
 ## Testes e qualidade
 
-São 337 testes automatizados, que cobrem:
+São 383 testes automatizados, que cobrem:
 
 - **Motor de pontuação:** cálculo, revisões de eventos, arredondamento e regras inválidas.
 - **Simulador:** dados sintéticos reproduzíveis e relatório.
@@ -106,6 +106,8 @@ São 337 testes automatizados, que cobrem:
 - **Contas:** validação de formulários e proteção das páginas privadas.
 - **Time e mercado:** cada regra da escalação, saldo que nunca fica negativo, e o banco recusando os mesmos casos que a tela.
 - **Rodada e rankings:** a apuração do banco é comparada com o motor em TypeScript em rodadas sorteadas; prazos, histórico que não muda, rankings e isolamento das ligas.
+- **Administração:** papel, segundo fator, motivo obrigatório, registro imutável e travas de prazo em cada ação.
+- **Cabeçalhos de segurança:** valem em todas as páginas e são mais rígidos em produção.
 - **Segredos:** a verificação detecta chaves de exemplo plantadas de propósito.
 
 O GitHub Actions executa as cinco verificações em paralelo a cada envio para `main` e em cada pull request.
@@ -142,7 +144,7 @@ O regulamento v1 foi aprovado em 20/12/2026 e está no [Regulamento](docs/03-reg
 | 3. Contas e banco | Cadastro, senha, perfil, termos e tabelas | Ligada ao Supabase real e testada com duas contas |
 | 4. Time e mercado | Escalação por rodada, formação, técnico, reservas e capitão | Implementada com dados fictícios |
 | 5. Rodada e rankings | Fechamento, apuração, rankings e ligas | Implementada e aplicada no Supabase real |
-| 6. Admin e PWA | Gestão de rodadas, reprocessamento e auditoria | Não iniciada |
+| 6. Admin e PWA | Gestão de rodadas, reprocessamento e auditoria | Em andamento: banco pronto; faltam as telas e o site instalável |
 | 7. Dados reais | Adaptador do provedor licenciado | Depende de contrato |
 | 8. Beta fechado | Monitoramento, backup, exportação e exclusão de conta | Não iniciada |
 

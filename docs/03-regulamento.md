@@ -55,7 +55,7 @@ Cada lance conta por uma só regra:
 
 - **Fechamento:** o mercado fecha no horário do primeiro jogo da rodada. Depois disso, nenhuma escalação muda.
 - **Jogo adiado** para depois do fim da rodada: os atletas desse jogo valem zero, e o reserva não entra no lugar deles.
-- **Correções** nas estatísticas valem até o mercado da rodada seguinte fechar. Toda correção fica registrada, e nenhuma altera resultados sem deixar rastro.
+- **Correções** nas estatísticas valem até o mercado da rodada seguinte fechar. Na última rodada da temporada, até 7 dias depois do horário do último jogo. Toda correção fica registrada, e nenhuma altera resultados sem deixar rastro.
 - **Desempate** no ranking geral: vence a maior pontuação em uma única rodada; persistindo, a segunda maior, e assim por diante.
 - **Quem entra depois** do início da temporada participa a partir da rodada seguinte, com zero nas rodadas que perdeu.
 - **Ligas privadas** por convite, cada uma com o próprio ranking. Sem prêmios em dinheiro.

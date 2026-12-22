@@ -9,8 +9,6 @@ Nenhum item abaixo está aprovado. A coluna "Sugestão" é ponto de partida para
 | Nome comercial, domínio e identidade visual | Manter nome neutro até decidir | Etapa 8 |
 | Política de idade | Beta só para adultos convidados | Etapa 8 |
 | Data de lançamento | Retomada após a pausa de 2027 | Etapa 8 |
-| Prazo de correções da última rodada | Fechar no dia seguinte ao último jogo, ou depois de uma revisão final | Etapa 8 |
-| Escalação da rodada seguinte | Começar com a escalação anterior, para o participante só ajustar | Etapa 8 |
 | Fórmula de valorização | Preço fixo no beta | Depois do beta |
 | Preço e benefícios do PRO | A definir | Depois do MVP |
 
@@ -37,5 +35,9 @@ Nenhum item abaixo está aprovado. A coluna "Sugestão" é ponto de partida para
 | 20/12/2026 | **Desempate:** maior pontuação em uma rodada, depois a segunda maior, e assim por diante. |
 | 20/12/2026 | **Entrada tardia:** zero nas rodadas perdidas. |
 | 20/12/2026 | **Ligas privadas:** por convite, incluídas no MVP, sem prêmios. |
+| 22/12/2026 | **Administração:** um papel só, "administrador", com senha e código de aplicativo autenticador. |
+| 22/12/2026 | **Correções da última rodada:** até 7 dias depois do horário do último jogo. |
+| 22/12/2026 | **Escalação da rodada seguinte:** aparece preenchida com a anterior, mas só vale depois de salva. |
+| 22/12/2026 | **Fora da Etapa 6:** gestão de usuários, clubes, atletas e ligas de outras pessoas, edição de regras, comunicados, indicadores e notificações. |
 
 Quatro dessas escolhas (time remontado, técnico, lista de formações e orçamento de 100) também existem no Cartola FC. Regras de jogo podem coincidir; o que não pode ser copiado é a marca, os textos, a interface e o vocabulário próprio dele.

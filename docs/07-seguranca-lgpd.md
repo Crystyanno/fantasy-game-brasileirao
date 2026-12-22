@@ -11,6 +11,7 @@ Lista de trabalho. Não substitui parecer jurídico.
 | Contas falsas e robôs | Verificação de e-mail e limite de requisições | 3 |
 | Saldo negativo ou compra duplicada | Transação atômica e chave de idempotência | 4 |
 | Escalação após o prazo | Horário validado no banco | 5 |
+| Site exibido dentro de outro ou script de fora | Cabeçalhos de segurança | 6 |
 | Abuso do painel | Papéis, segundo fator, confirmação e auditoria | 6 |
 | Perda de dados | Backup com teste de restauração | 8 |
 
@@ -22,6 +23,10 @@ Lista de trabalho. Não substitui parecer jurídico.
 - Criar exportação e exclusão de conta. O banco já apaga perfil e aceites junto com a conta.
 - Publicar os textos definitivos de termos e privacidade. Os atuais são rascunhos.
 - Definir a política de idade. O cadastro ainda não pergunta nem verifica a idade, então deve ficar fechado ao público.
+
+## Cabeçalhos do site
+
+Todas as respostas levam os cabeçalhos de `src/config/security-headers.ts`: outro site não pode exibir o nosso, scripts de outros endereços são recusados e, em produção, o navegador passa a exigir HTTPS. Scripts embutidos na página ainda são aceitos, porque as páginas são geradas em parte antes da requisição. Rever antes do beta se vale trocar isso por uma política mais rígida.
 
 ## LGPD
 

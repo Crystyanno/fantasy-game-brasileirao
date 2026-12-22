@@ -16,6 +16,13 @@ const SUPABASE_STUB = `
   );
   create function auth.uid() returns uuid language sql stable as
     $$ select nullif(current_setting('request.jwt.claim.sub', true), '')::uuid $$;
+  create function auth.jwt() returns jsonb language sql stable as
+    $$ select nullif(current_setting('request.jwt.claims', true), '')::jsonb $$;
+  create table auth.mfa_factors (
+    id uuid primary key default gen_random_uuid(),
+    user_id uuid not null references auth.users (id) on delete cascade,
+    status text not null
+  );
   alter default privileges in schema public grant all on tables to anon, authenticated, service_role;
   alter default privileges in schema public grant all on sequences to anon, authenticated, service_role;
   alter default privileges in schema public grant all on functions to anon, authenticated, service_role;
@@ -29,10 +36,18 @@ export async function createDatabase() {
     await db.exec(readFileSync(`${folder}/${file}`, "utf8"));
   }
 
-  /** Executa um comando como a API faria; sem usuário, como visitante. */
-  const as = async <T>(userId: string | null, sql: string, params: unknown[] = []) =>
+  /**
+   * Executa um comando como a API faria; sem usuário, como visitante. O nível
+   * aal2 é o de uma sessão que já confirmou o código do autenticador.
+   */
+  const as = async <T>(
+    userId: string | null, sql: string, params: unknown[] = [], aal: "aal1" | "aal2" = "aal1",
+  ) =>
     db.transaction(async (tx) => {
       await tx.query("select set_config('request.jwt.claim.sub', $1, true)", [userId ?? ""]);
+      await tx.query("select set_config('request.jwt.claims', $1, true)", [
+        userId ? JSON.stringify({ sub: userId, aal }) : "",
+      ]);
       await tx.exec(`set local role ${userId ? "authenticated" : "anon"}`);
       const { rows, affectedRows } = await tx.query<T>(sql, params);
       return { rows, affectedRows };
