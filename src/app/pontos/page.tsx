@@ -1,8 +1,7 @@
 import type { Metadata } from "next";
 import { AccountPage } from "@/components/account-page";
 import { RoundPicker } from "@/components/round-picker";
-import { POSITION_LABELS } from "@/domain/lineup/rules";
-import { NOTE_LABELS, REASON_LABELS, RULE_LABELS, formatPoints } from "@/domain/scoring/labels";
+import { TeamPoints } from "@/components/team-points";
 import { requireAccount } from "@/lib/account";
 import { readNumberParam } from "@/lib/params";
 import { getRoundPoints, getScoredRounds } from "@/lib/scores";
@@ -13,7 +12,7 @@ type SearchParams = Promise<Record<string, string | string[] | undefined>>;
 
 export default function Page({ searchParams }: { searchParams: SearchParams }) {
   return (
-    <AccountPage title="Pontos da rodada" wide>
+    <AccountPage title="Pontos da rodada">
       <Points searchParams={searchParams} />
     </AccountPage>
   );
@@ -44,59 +43,7 @@ async function Points({ searchParams }: { searchParams: SearchParams }) {
       )}
       {points ? (
         <>
-          <p className="total">
-            Total: <strong>{formatPoints(points.total)}</strong> pontos
-          </p>
-          <p>
-            {points.captainPlayed
-              ? `Bônus do capitão: ${formatPoints(points.captainBonus)} pontos.`
-              : "O capitão não jogou, então não houve bônus."}
-          </p>
-          <div className="tabela">
-            <table>
-              <caption className="visualmente-oculto">Pontos de cada atleta da escalação</caption>
-              <thead>
-                <tr>
-                  <th scope="col">Atleta</th>
-                  <th scope="col">Posição</th>
-                  <th scope="col">Situação</th>
-                  <th scope="col" className="numero">
-                    Pontos
-                  </th>
-                </tr>
-              </thead>
-              <tbody>
-                {points.slots.map((slot) => (
-                  <tr key={slot.athleteId}>
-                    <th scope="row">
-                      {slot.name}
-                      {slot.isCaptain && " (capitão)"}
-                      {slot.lines.length > 0 && (
-                        <details>
-                          <summary>Como pontuou</summary>
-                          <ul className="lances">
-                            {slot.lines.map((line, index) => (
-                              <li key={index}>
-                                {RULE_LABELS[line.rule]}
-                                {line.quantity > 1 && ` (${line.quantity}x)`}: {formatPoints(line.points)}
-                                {line.note && ` — ${NOTE_LABELS[line.note]}`}
-                              </li>
-                            ))}
-                          </ul>
-                        </details>
-                      )}
-                    </th>
-                    <td>{POSITION_LABELS[slot.position]}</td>
-                    <td>
-                      {REASON_LABELS[slot.reason]}
-                      {slot.reserve && `: ${slot.reserve.name}`}
-                    </td>
-                    <td className="numero">{formatPoints(slot.points)}</td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
+          <TeamPoints roundNumber={round.number} points={points} />
           <p className="dica">
             Dados fictícios, gerados para testar o jogo. Nenhum lance aconteceu de verdade.
           </p>

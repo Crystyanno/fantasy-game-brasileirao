@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { AccountPage } from "@/components/account-page";
+import { MyPlace } from "@/components/my-place";
 import { RankingTable } from "@/components/ranking-table";
 import { RoundPicker } from "@/components/round-picker";
 import { requireAccount } from "@/lib/account";
@@ -47,6 +48,12 @@ async function Ranking({ searchParams }: { searchParams: SearchParams }) {
 
   return (
     <>
+      <MyPlace
+        rankings={[
+          { label: "Temporada", rows: seasonRows },
+          { label: `Rodada ${round.number}`, rows: roundRows },
+        ]}
+      />
       <h2>{season.name}</h2>
       <p className="dica">
         Soma de todas as rodadas apuradas. Quem não escalou numa rodada fica com zero nela. Em
