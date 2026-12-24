@@ -1,10 +1,25 @@
 :root {
   color-scheme: light dark;
-  --fundo: light-dark(#ffffff, #14171a);
-  --texto: light-dark(#1b1f23, #eceff1);
-  --borda: light-dark(#6b7280, #9aa4ae);
+  accent-color: var(--marca);
+
+  /* O contraste destas cores é conferido em tests/colors.test.ts. */
+  --fundo: light-dark(#f3f6f4, #101512);
+  --cartao: light-dark(#ffffff, #1a211d);
+  --texto: light-dark(#17211b, #e9efeb);
+  /* Contorno de campos e botões. */
+  --borda: light-dark(#66756c, #8b9c92);
+  /* Divisórias e cartões: só decoração. */
+  --linha: light-dark(#d6dfd9, #2f3b34);
+  --marca: light-dark(#0b6b3a, #63d394);
+  --sobre-marca: light-dark(#ffffff, #06210f);
+  /* Faixa da página inicial, escura nos dois temas. */
+  --capa: light-dark(#0b6b3a, #115232);
+  --sobre-capa: light-dark(#ffffff, #f2faf5);
+  --marca-suave: light-dark(#e3f2e9, #1b2e23);
+  --alerta: light-dark(#8a5300, #f2bd62);
+  --alerta-suave: light-dark(#fdf1dc, #30260f);
   --erro: light-dark(#b42318, #ff9c91);
-  --sucesso: light-dark(#12683a, #7ddba3);
+  --sucesso: light-dark(#0b6b3a, #7ddba3);
 }
 
 * {
@@ -31,7 +46,12 @@ h1 {
 }
 
 a {
-  color: inherit;
+  color: var(--marca);
+}
+
+:focus-visible {
+  outline: 3px solid var(--marca);
+  outline-offset: 2px;
 }
 
 form {
@@ -57,8 +77,8 @@ form {
   width: 100%;
   padding: 0.6rem 0.75rem;
   border: 1px solid var(--borda);
-  border-radius: 0.4rem;
-  background: var(--fundo);
+  border-radius: 0.5rem;
+  background: var(--cartao);
   color: inherit;
   font: inherit;
 }
@@ -76,18 +96,23 @@ form + form {
 button {
   min-height: 2.75rem;
   padding: 0.5rem 1.25rem;
-  border: 1px solid var(--texto);
-  border-radius: 0.4rem;
-  background: var(--texto);
-  color: var(--fundo);
+  border: 1px solid var(--marca);
+  border-radius: 0.5rem;
+  background: var(--marca);
+  color: var(--sobre-marca);
   font: inherit;
   font-weight: 600;
   cursor: pointer;
 }
 
 button.secundario {
-  background: transparent;
-  color: inherit;
+  background: var(--cartao);
+  color: var(--marca);
+}
+
+button:hover:not(:disabled),
+.botao:hover {
+  box-shadow: 0 0 0 2px var(--marca-suave), 0 0 0 3px var(--marca);
 }
 
 button:disabled {
@@ -118,8 +143,8 @@ select,
   min-height: 2.75rem;
   padding: 0.5rem 0.75rem;
   border: 1px solid var(--borda);
-  border-radius: 0.4rem;
-  background: var(--fundo);
+  border-radius: 0.5rem;
+  background: var(--cartao);
   color: inherit;
   font: inherit;
 }
@@ -136,8 +161,19 @@ select,
 
 .aviso {
   padding: 0.75rem 1rem;
-  border: 1px solid var(--borda);
-  border-radius: 0.4rem;
+  border-left: 4px solid var(--marca);
+  border-radius: 0.5rem;
+  background: var(--marca-suave);
+}
+
+/* Algo que a pessoa ainda precisa fazer. */
+.aviso.alerta {
+  border-left-color: var(--alerta);
+  background: var(--alerta-suave);
+}
+
+.aviso.alerta strong {
+  color: var(--alerta);
 }
 
 .dica {
@@ -177,13 +213,22 @@ summary {
 .posicao {
   margin: 0 0 0.75rem;
   padding: 0.5rem 0.75rem;
-  border: 1px solid var(--borda);
-  border-radius: 0.4rem;
+  border: 1px solid var(--linha);
+  border-radius: 0.6rem;
+  background: var(--cartao);
 }
 
+/* Fora do contorno, para não ficar metade no cartão e metade no fundo. */
 .posicao legend {
-  padding: 0 0.25rem;
-  font-weight: 600;
+  float: left;
+  width: 100%;
+  padding: 0.25rem 0;
+  color: var(--marca);
+  font-weight: 700;
+}
+
+.posicao legend + * {
+  clear: both;
 }
 
 .posicao ul {
@@ -235,7 +280,11 @@ button.pequeno {
 }
 
 .tabela {
+  position: relative;
   overflow-x: auto;
+  border: 1px solid var(--linha);
+  border-radius: 0.6rem;
+  background: var(--cartao);
 }
 
 table {
@@ -245,10 +294,19 @@ table {
 
 th,
 td {
-  padding: 0.4rem 0.5rem;
-  border-bottom: 1px solid var(--borda);
+  padding: 0.5rem 0.6rem;
+  border-bottom: 1px solid var(--linha);
   text-align: left;
   vertical-align: middle;
+}
+
+thead th {
+  color: var(--marca);
+  font-size: 0.9rem;
+}
+
+tbody tr:last-child > * {
+  border-bottom: none;
 }
 
 tbody th {
@@ -300,6 +358,7 @@ tbody th {
 }
 
 tr.meu-time {
+  background: var(--marca-suave);
   font-weight: 700;
 }
 
@@ -372,17 +431,45 @@ details > form {
   align-items: center;
   min-height: 2.75rem;
   padding: 0.5rem 1.25rem;
-  border: 1px solid var(--texto);
-  border-radius: 0.4rem;
-  background: var(--texto);
-  color: var(--fundo);
+  border: 1px solid var(--marca);
+  border-radius: 0.5rem;
+  background: var(--marca);
+  color: var(--sobre-marca);
   font-weight: 600;
   text-decoration: none;
 }
 
 .botao.secundario {
-  background: transparent;
-  color: inherit;
+  background: var(--cartao);
+  color: var(--marca);
+}
+
+.capa {
+  margin-bottom: 1.5rem;
+  padding: 1.75rem 1.25rem;
+  border-radius: 0.8rem;
+  background: var(--capa);
+  color: var(--sobre-capa);
+}
+
+/* Dentro da capa, os botões trocam de cor para aparecer sobre o verde. */
+.capa .botoes {
+  margin-bottom: 0;
+}
+
+.capa .botao {
+  border-color: var(--sobre-capa);
+  background: var(--sobre-capa);
+  color: var(--capa);
+}
+
+.capa .botao.secundario {
+  background: var(--capa);
+  color: var(--sobre-capa);
+}
+
+.capa .botao:focus-visible {
+  outline-color: var(--sobre-capa);
 }
 
 .passos h3,
@@ -392,8 +479,8 @@ details > form {
 
 /* Menu do jogo: faixa no topo em telas largas, fixo embaixo no celular. */
 .menu {
-  border-bottom: 1px solid var(--borda);
-  background: var(--fundo);
+  border-bottom: 1px solid var(--linha);
+  background: var(--cartao);
 }
 
 .menu ul {
@@ -412,11 +499,13 @@ details > form {
   min-height: 3.25rem;
   padding: 0 0.75rem;
   border-block: 3px solid transparent;
+  color: var(--texto);
   text-decoration: none;
 }
 
 .menu a[aria-current] {
   border-bottom-color: currentColor;
+  color: var(--marca);
   font-weight: 700;
 }
 
@@ -440,7 +529,7 @@ details > form {
     inset: auto 0 0;
     z-index: 1;
     padding-bottom: env(safe-area-inset-bottom);
-    border-top: 1px solid var(--borda);
+    border-top: 1px solid var(--linha);
     border-bottom: none;
   }
 

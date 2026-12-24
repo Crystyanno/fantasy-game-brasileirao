@@ -17,8 +17,8 @@ export const viewport: Viewport = {
   viewportFit: "cover",
   // As mesmas cores de fundo de globals.css.
   themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#ffffff" },
-    { media: "(prefers-color-scheme: dark)", color: "#14171a" },
+    { media: "(prefers-color-scheme: light)", color: "#f3f6f4" },
+    { media: "(prefers-color-scheme: dark)", color: "#101512" },
   ],
 };
 

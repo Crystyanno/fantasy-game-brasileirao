@@ -95,7 +95,7 @@ export function LineupBuilder({ roundId, roundNumber, market, saved, suggestion 
       <section aria-labelledby="escalacao-titulo">
         <h2 id="escalacao-titulo">Escalação da rodada {roundNumber}</h2>
         {suggestion && !saved && !state.success && (
-          <p className="aviso">
+          <p className="aviso alerta">
             <strong>Ainda não vale.</strong> Este é o seu time da rodada {suggestion.roundNumber}.
             {suggestion.removed > 0 &&
               (suggestion.removed === 1

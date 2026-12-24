@@ -4,19 +4,21 @@ import { site } from "@/config/site";
 export default function Home() {
   return (
     <main>
-      <h1>{site.name}</h1>
-      <p className="chamada">
-        Monte seu time de futebol, some pontos com os lances de cada jogo e dispute com seus amigos.
-      </p>
-      <p className="botoes">
-        {/* Quem já entrou vai direto ao time; os demais são levados ao login. */}
-        <Link className="botao" href="/time" prefetch={false}>
-          Entrar
-        </Link>
-        <Link className="botao secundario" href="/cadastro">
-          Criar conta
-        </Link>
-      </p>
+      <header className="capa">
+        <h1>{site.name}</h1>
+        <p className="chamada">
+          Monte seu time de futebol, some pontos com os lances de cada jogo e dispute com seus amigos.
+        </p>
+        <p className="botoes">
+          {/* Quem já entrou vai direto ao time; os demais são levados ao login. */}
+          <Link className="botao" href="/time" prefetch={false}>
+            Entrar
+          </Link>
+          <Link className="botao secundario" href="/cadastro">
+            Criar conta
+          </Link>
+        </p>
+      </header>
       <p className="aviso">
         <strong>Versão de teste, com dados fictícios.</strong> Clubes, atletas, jogos e lances são
         inventados.

@@ -99,7 +99,7 @@ O arquivo `.env.local` nunca vai para o Git. Nunca use a chave **secret** no sit
 
 ## Testes e qualidade
 
-São 452 testes automatizados, que cobrem:
+São 491 testes automatizados, que cobrem:
 
 - **Motor de pontuação:** cálculo, revisões de eventos, arredondamento e regras inválidas.
 - **Simulador:** dados sintéticos reproduzíveis e relatório.
@@ -109,6 +109,7 @@ São 452 testes automatizados, que cobrem:
 - **Rodada e rankings:** a apuração do banco é comparada com o motor em TypeScript em rodadas sorteadas; prazos, histórico que não muda, rankings e isolamento das ligas.
 - **Administração:** papel, segundo fator, motivo obrigatório, registro imutável e travas de prazo em cada ação.
 - **Página inicial e menu:** o texto acompanha o orçamento em vigor, e o menu marca a página atual e só aparece nas páginas do jogo.
+- **Cores:** contraste mínimo de cada par nos temas claro e escuro, e o aviso de falta de internet com as mesmas cores.
 - **Cabeçalhos de segurança:** valem em todas as páginas e são mais rígidos em produção.
 - **Site instalável:** ícones, manifesto e a garantia de que só o aviso de falta de internet fica no aparelho.
 - **Segredos:** a verificação detecta chaves de exemplo plantadas de propósito.

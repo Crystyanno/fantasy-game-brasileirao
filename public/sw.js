@@ -5,7 +5,7 @@
  * servidor e dados da conta nunca são guardados: tudo vem sempre da rede.
  * Ao mudar o aviso, mude também o número em CACHE.
  */
-const CACHE = "sem-internet-1";
+const CACHE = "sem-internet-2";
 const PAGE = "/sem-internet.html";
 
 self.addEventListener("install", (event) => {
