@@ -8,7 +8,7 @@ Fantasy game de futebol, inicialmente para o Campeonato Brasileiro Série A. Cad
 
 | | |
 |---|---|
-| **Etapa em conclusão** | 6 de 8: administração e site instalável |
+| **Etapa concluída** | 6 de 8: administração e site instalável |
 | **Funciona hoje** | Contas, montagem do time com mercado fictício, fechamento automático no primeiro jogo, apuração com histórico, pontos por atleta, rankings da rodada e da temporada, ligas privadas por convite, administração com segundo fator e registro, e instalação como aplicativo, num projeto Supabase real |
 | **Ainda não existe** | Dados esportivos reais, exportação e exclusão de conta e acesso público |
 | **Pontuação** | Regulamento v1 aprovado em 20/12/2026, com valores a recalibrar quando houver dados licenciados |
@@ -99,7 +99,7 @@ O arquivo `.env.local` nunca vai para o Git. Nunca use a chave **secret** no sit
 
 ## Testes e qualidade
 
-São 436 testes automatizados, que cobrem:
+São 452 testes automatizados, que cobrem:
 
 - **Motor de pontuação:** cálculo, revisões de eventos, arredondamento e regras inválidas.
 - **Simulador:** dados sintéticos reproduzíveis e relatório.
@@ -108,6 +108,7 @@ São 436 testes automatizados, que cobrem:
 - **Time e mercado:** cada regra da escalação, saldo que nunca fica negativo, e o banco recusando os mesmos casos que a tela.
 - **Rodada e rankings:** a apuração do banco é comparada com o motor em TypeScript em rodadas sorteadas; prazos, histórico que não muda, rankings e isolamento das ligas.
 - **Administração:** papel, segundo fator, motivo obrigatório, registro imutável e travas de prazo em cada ação.
+- **Página inicial e menu:** o texto acompanha o orçamento em vigor, e o menu marca a página atual e só aparece nas páginas do jogo.
 - **Cabeçalhos de segurança:** valem em todas as páginas e são mais rígidos em produção.
 - **Site instalável:** ícones, manifesto e a garantia de que só o aviso de falta de internet fica no aparelho.
 - **Segredos:** a verificação detecta chaves de exemplo plantadas de propósito.
@@ -147,7 +148,7 @@ O regulamento v1 foi aprovado em 20/12/2026 e está no [Regulamento](docs/03-reg
 | 3. Contas e banco | Cadastro, senha, perfil, termos e tabelas | Ligada ao Supabase real e testada com duas contas |
 | 4. Time e mercado | Escalação por rodada, formação, técnico, reservas e capitão | Implementada com dados fictícios |
 | 5. Rodada e rankings | Fechamento, apuração, rankings e ligas | Implementada e aplicada no Supabase real |
-| 6. Admin e PWA | Gestão de rodadas, reprocessamento e auditoria | Implementada; falta testar a instalação num celular |
+| 6. Admin e PWA | Gestão de rodadas, reprocessamento e auditoria | Concluída e testada num celular |
 | 7. Dados reais | Adaptador do provedor licenciado | Depende de contrato |
 | 8. Beta fechado | Monitoramento, backup, exportação e exclusão de conta | Não iniciada |
 

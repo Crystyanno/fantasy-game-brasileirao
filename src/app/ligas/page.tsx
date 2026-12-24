@@ -82,9 +82,6 @@ async function Leagues({ searchParams }: { searchParams: SearchParams }) {
       <JoinLeagueForm />
       <h2>Criar uma liga</h2>
       <CreateLeagueForm />
-      <p>
-        <Link href="/ranking">Ranking geral</Link> · <Link href="/time">Meu time</Link>
-      </p>
     </>
   );
 }

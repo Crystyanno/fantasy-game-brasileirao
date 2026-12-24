@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import { AccountPage } from "@/components/account-page";
 import { RankingTable } from "@/components/ranking-table";
 import { RoundPicker } from "@/components/round-picker";
@@ -35,10 +34,7 @@ async function Ranking({ searchParams }: { searchParams: SearchParams }) {
 
   if (!season || rounds.length === 0) {
     return (
-      <>
-        <p>Nenhuma rodada foi apurada ainda. O ranking aparece depois dos primeiros jogos.</p>
-        <Links />
-      </>
+      <p>Nenhuma rodada foi apurada ainda. O ranking aparece depois dos primeiros jogos.</p>
     );
   }
 
@@ -63,16 +59,6 @@ async function Ranking({ searchParams }: { searchParams: SearchParams }) {
       {season.is_synthetic && (
         <p className="dica">Temporada fictícia, com dados gerados para testar o jogo.</p>
       )}
-      <Links />
     </>
-  );
-}
-
-function Links() {
-  return (
-    <p>
-      <Link href="/pontos">Meus pontos</Link> · <Link href="/ligas">Ligas</Link> ·{" "}
-      <Link href="/time">Meu time</Link>
-    </p>
   );
 }

@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import { AccountPage } from "@/components/account-page";
 import { RoundPicker } from "@/components/round-picker";
 import { POSITION_LABELS } from "@/domain/lineup/rules";
@@ -26,10 +25,7 @@ async function Points({ searchParams }: { searchParams: SearchParams }) {
 
   if (rounds.length === 0) {
     return (
-      <>
-        <p>Nenhuma rodada foi apurada ainda. Os pontos aparecem aqui depois dos jogos.</p>
-        <Links />
-      </>
+      <p>Nenhuma rodada foi apurada ainda. Os pontos aparecem aqui depois dos jogos.</p>
     );
   }
 
@@ -108,15 +104,6 @@ async function Points({ searchParams }: { searchParams: SearchParams }) {
       ) : (
         <p>Você não escalou time na rodada {round.number}, então ficou com zero.</p>
       )}
-      <Links />
     </>
-  );
-}
-
-function Links() {
-  return (
-    <p>
-      <Link href="/ranking">Ver ranking</Link> · <Link href="/time">Meu time</Link>
-    </p>
   );
 }

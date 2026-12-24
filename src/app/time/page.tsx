@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import { AccountPage } from "@/components/account-page";
 import { LineupBuilder } from "@/components/lineup-builder";
 import { TeamNameForm } from "@/components/team-name-form";
@@ -75,10 +74,6 @@ async function Team() {
       ) : (
         <p>O mercado está fechado. Volte quando a próxima rodada abrir.</p>
       )}
-      <p>
-        <Link href="/pontos">Pontos</Link> · <Link href="/ranking">Ranking</Link> ·{" "}
-        <Link href="/ligas">Ligas</Link> · <Link href="/perfil">Perfil</Link>
-      </p>
     </>
   );
 }

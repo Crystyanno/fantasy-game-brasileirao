@@ -1,4 +1,5 @@
 import type { Metadata, Viewport } from "next";
+import { GameNav } from "@/components/game-nav";
 import { OfflineNotice } from "@/components/offline-notice";
 import { site } from "@/config/site";
 import "./globals.css";
@@ -12,6 +13,8 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
+  // Usa a tela toda; globals.css desvia do recorte e da barra do aparelho.
+  viewportFit: "cover",
   // As mesmas cores de fundo de globals.css.
   themeColor: [
     { media: "(prefers-color-scheme: light)", color: "#ffffff" },
@@ -28,6 +31,7 @@ export default function RootLayout({
         <link rel="manifest" href="/app.webmanifest" crossOrigin="use-credentials" />
       </head>
       <body>
+        <GameNav />
         {children}
         <OfflineNotice />
       </body>

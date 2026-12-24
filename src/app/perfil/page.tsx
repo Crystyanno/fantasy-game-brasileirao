@@ -34,10 +34,6 @@ async function Profile() {
         ]}
       />
       <p>
-        <Link href="/time">Meu time</Link> · <Link href="/pontos">Pontos</Link> ·{" "}
-        <Link href="/ranking">Ranking</Link> · <Link href="/ligas">Ligas</Link>
-      </p>
-      <p>
         <Link href="/nova-senha">Trocar senha</Link> · <Link href="/seguranca">Autenticador</Link>
         {(adminStatus === "ok" || adminStatus === "second_factor") && (
           <>
