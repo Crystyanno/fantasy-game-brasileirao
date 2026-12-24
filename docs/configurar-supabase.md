@@ -41,7 +41,7 @@ Os nomes podem variar conforme a versão do painel.
 | Ajuste | Valor |
 |---|---|
 | Site URL | `http://localhost:3000` |
-| Redirect URLs | `http://localhost:3000/auth/confirm**` |
+| Redirect URLs | `http://localhost:3000/auth/confirm**` e, se houver versão online, `https://ENDERECO-DO-SITE/auth/confirm**` |
 | Confirmação de e-mail | Ativada |
 | Tamanho mínimo da senha | 8 |
 | Exigir login recente para trocar a senha | Ativado |

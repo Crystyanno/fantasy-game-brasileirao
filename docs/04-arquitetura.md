@@ -25,6 +25,7 @@ Navegador/PWA -> Next.js (telas, API, admin) -> PostgreSQL (Supabase)
 | `src/domain/scoring/` | Motor de regras. O lint impede acesso a rede, relógio, sorteio e código externo |
 | `src/lib/` | Sessão, validações e acesso ao Supabase |
 | `src/proxy.ts` | Renova a sessão e desvia visitantes das páginas protegidas |
+| `public/` | Ícones, aviso de falta de internet e o `sw.js`, que só mostra esse aviso |
 | `supabase/migrations/` | Tabelas e permissões do banco |
 | `src/simulation/` | Dados fictícios, propostas de tabela e relatório. O jogo não deve importar nada daqui |
 

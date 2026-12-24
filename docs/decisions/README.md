@@ -13,5 +13,6 @@ Cada registro traz contexto, decisão e consequências. Para mudar uma decisão 
 | [0007](0007-validacao-escalacao.md) | O banco valida e grava a escalação | Aceita |
 | [0008](0008-apuracao-no-banco.md) | O banco apura a rodada e guarda o histórico | Aceita |
 | [0009](0009-administracao.md) | Administração com papel, segundo fator e registro | Aceita |
+| [0010](0010-site-instalavel.md) | Site instalável, sem guardar dados no aparelho | Aceita |
 
 Decisões de produto ficam em [decisões pendentes](../decisoes-pendentes.md).

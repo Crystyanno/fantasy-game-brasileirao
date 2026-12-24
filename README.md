@@ -8,9 +8,9 @@ Fantasy game de futebol, inicialmente para o Campeonato Brasileiro Série A. Cad
 
 | | |
 |---|---|
-| **Etapa concluída** | 5 de 8: rodada, rankings e ligas |
-| **Funciona hoje** | Contas, montagem do time com mercado fictício, fechamento automático no primeiro jogo, apuração com histórico, pontos por atleta, rankings da rodada e da temporada, e ligas privadas por convite, num projeto Supabase real |
-| **Ainda não existe** | Tela de administração, aplicativo instalável e dados esportivos reais |
+| **Etapa em conclusão** | 6 de 8: administração e site instalável |
+| **Funciona hoje** | Contas, montagem do time com mercado fictício, fechamento automático no primeiro jogo, apuração com histórico, pontos por atleta, rankings da rodada e da temporada, ligas privadas por convite, administração com segundo fator e registro, e instalação como aplicativo, num projeto Supabase real |
+| **Ainda não existe** | Dados esportivos reais, exportação e exclusão de conta e acesso público |
 | **Pontuação** | Regulamento v1 aprovado em 20/12/2026, com valores a recalibrar quando houver dados licenciados |
 
 Veja o [roadmap](docs/08-roadmap.md) para os detalhes de cada etapa.
@@ -94,11 +94,12 @@ O arquivo `.env.local` nunca vai para o Git. Nunca use a chave **secret** no sit
 | `npm test` | Executa os testes automatizados |
 | `npm run build` | Gera a versão de produção |
 | `npm run simulate` | Gera o [relatório do simulador](docs/simulacao/relatorio.md) com dados fictícios |
+| `node scripts/gerar-icones.mjs` | Gera de novo os ícones provisórios |
 | `npm run chave` | Grava em `.env.local` a chave publishable copiada; recusa qualquer outra |
 
 ## Testes e qualidade
 
-São 427 testes automatizados, que cobrem:
+São 436 testes automatizados, que cobrem:
 
 - **Motor de pontuação:** cálculo, revisões de eventos, arredondamento e regras inválidas.
 - **Simulador:** dados sintéticos reproduzíveis e relatório.
@@ -108,6 +109,7 @@ São 427 testes automatizados, que cobrem:
 - **Rodada e rankings:** a apuração do banco é comparada com o motor em TypeScript em rodadas sorteadas; prazos, histórico que não muda, rankings e isolamento das ligas.
 - **Administração:** papel, segundo fator, motivo obrigatório, registro imutável e travas de prazo em cada ação.
 - **Cabeçalhos de segurança:** valem em todas as páginas e são mais rígidos em produção.
+- **Site instalável:** ícones, manifesto e a garantia de que só o aviso de falta de internet fica no aparelho.
 - **Segredos:** a verificação detecta chaves de exemplo plantadas de propósito.
 
 O GitHub Actions executa as cinco verificações em paralelo a cada envio para `main` e em cada pull request.
@@ -120,7 +122,7 @@ O regulamento v1 foi aprovado em 20/12/2026 e está no [Regulamento](docs/03-reg
 
 | Caminho | Conteúdo |
 |---|---|
-| `src/app/` | Telas (cadastro, entrar, perfil, aceite, termos, meu time, pontos, ranking e ligas) e ações do servidor |
+| `src/app/` | Telas (cadastro, entrar, perfil, aceite, termos, meu time, pontos, ranking, ligas, autenticador e administração) e ações do servidor |
 | `src/components/` | Componentes de formulário e de página |
 | `src/lib/` | Sessão, validações e acesso ao Supabase |
 | `src/domain/scoring/` | Motor de pontuação, regulamento v1, pontos da escalação e rótulos |
@@ -128,10 +130,11 @@ O regulamento v1 foi aprovado em 20/12/2026 e está no [Regulamento](docs/03-reg
 | `src/simulation/` | Dados fictícios e simulador; o jogo não importa nada daqui |
 | `src/config/` | Configurações, como o nome provisório |
 | `src/proxy.ts` | Renova a sessão e protege as páginas privadas |
+| `public/` | Ícones e aviso de falta de internet |
 | `supabase/migrations/` | Tabelas, permissões por linha, gatilhos, gravação da escalação, apuração, rankings e ligas |
 | `supabase/dados-ficticios/` | Dados fictícios para testes: mercado, tabela de jogos e resultado de rodadas |
 | `tests/` | Testes automatizados |
-| `scripts/` | Verificação de segredos, simulador e gravação da chave |
+| `scripts/` | Verificação de segredos, simulador, ícones e gravação da chave |
 | `docs/` | Produto, arquitetura, segurança e decisões |
 | `.github/workflows/` | Integração contínua |
 
@@ -144,7 +147,7 @@ O regulamento v1 foi aprovado em 20/12/2026 e está no [Regulamento](docs/03-reg
 | 3. Contas e banco | Cadastro, senha, perfil, termos e tabelas | Ligada ao Supabase real e testada com duas contas |
 | 4. Time e mercado | Escalação por rodada, formação, técnico, reservas e capitão | Implementada com dados fictícios |
 | 5. Rodada e rankings | Fechamento, apuração, rankings e ligas | Implementada e aplicada no Supabase real |
-| 6. Admin e PWA | Gestão de rodadas, reprocessamento e auditoria | Em andamento: banco e telas prontos; falta o site instalável |
+| 6. Admin e PWA | Gestão de rodadas, reprocessamento e auditoria | Implementada; falta testar a instalação num celular |
 | 7. Dados reais | Adaptador do provedor licenciado | Depende de contrato |
 | 8. Beta fechado | Monitoramento, backup, exportação e exclusão de conta | Não iniciada |
 
@@ -166,6 +169,7 @@ Cada etapa só começa depois de aprovada e termina com testes e a lista de arqu
 7. [Segurança e LGPD](docs/07-seguranca-lgpd.md)
 8. [Roadmap](docs/08-roadmap.md)
 9. [Configurar o Supabase](docs/configurar-supabase.md)
+10. [Publicar na Vercel](docs/publicar-vercel.md)
 
 ## Como contribuir
 

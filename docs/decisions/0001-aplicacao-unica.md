@@ -8,7 +8,7 @@ O documento mestre sugere pastas separadas para web, mobile, pacotes e serviços
 
 ## Decisão
 
-Manter um só projeto Next.js em TypeScript, com módulos internos. A hospedagem prevista é a Vercel, ainda não contratada.
+Manter um só projeto Next.js em TypeScript, com módulos internos. A hospedagem prevista é a Vercel; desde 24/12/2026 há uma versão de teste no plano gratuito ([como publicar](../publicar-vercel.md)).
 
 ## Consequências
 
