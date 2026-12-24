@@ -99,13 +99,13 @@ O arquivo `.env.local` nunca vai para o Git. Nunca use a chave **secret** no sit
 
 ## Testes e qualidade
 
-São 491 testes automatizados, que cobrem:
+São 507 testes automatizados, que cobrem:
 
 - **Motor de pontuação:** cálculo, revisões de eventos, arredondamento e regras inválidas.
 - **Simulador:** dados sintéticos reproduzíveis e relatório.
 - **Banco:** as migrações rodam do zero, e testes confirmam que uma conta não lê nem altera dados de outra.
 - **Contas:** validação de formulários e proteção das páginas privadas.
-- **Time e mercado:** cada regra da escalação, saldo que nunca fica negativo, e o banco recusando os mesmos casos que a tela.
+- **Time e mercado:** cada regra da escalação, saldo que nunca fica negativo, e o banco recusando os mesmos casos que a tela; as trocas no campo e a lista de quem pode entrar em cada vaga.
 - **Rodada e rankings:** a apuração do banco é comparada com o motor em TypeScript em rodadas sorteadas; prazos, histórico que não muda, rankings e isolamento das ligas.
 - **Administração:** papel, segundo fator, motivo obrigatório, registro imutável e travas de prazo em cada ação.
 - **Página inicial e menu:** o texto acompanha o orçamento em vigor, e o menu marca a página atual e só aparece nas páginas do jogo.
